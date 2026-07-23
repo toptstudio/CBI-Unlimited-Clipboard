@@ -652,7 +652,6 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
 <body>
 <div class="app">
 
-  <!-- ══════════ Sidebar · File Library ══════════ -->
   <aside class="sidebar" id="sidebar" aria-label="File library">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
@@ -681,13 +680,12 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
     <div class="side-footer">
       <button class="btn btn-block" id="copyAllBtn" disabled>
         <svg class="i" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><polyline points="9 14 11 16 15 12"/></svg>
-        <span class="label">Copy All (Formatted)</span>
+        <span class="label">Copy All</span>
       </button>
       <div class="library-stats" id="libraryStats">Library is empty</div>
     </div>
   </aside>
 
-  <!-- ══════════ Workspace ══════════ -->
   <div class="workspace">
 
     <header class="topbar">
@@ -713,7 +711,6 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
 
     <main class="content">
 
-      <!-- ── Editor pane ── -->
       <section class="editor-pane">
         <div class="card">
 
@@ -745,7 +742,6 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
             </div>
           </div>
 
-          <!-- Chunked copy engine bar -->
           <div class="chunk-bar" id="chunkBar" hidden>
             <div class="chunk-info">
               <div class="chunk-head">
@@ -763,7 +759,6 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
             </div>
           </div>
 
-          <!-- Find & replace -->
           <div class="search-bar" id="searchBar" hidden>
             <label class="field">
               <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -778,7 +773,6 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
             </div>
           </div>
 
-          <!-- Viewport -->
           <div class="viewport">
             <div class="empty" id="emptyState">
               <span class="empty-icon">
@@ -795,7 +789,6 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
             <div class="preview" id="preview" hidden></div>
             <textarea class="editor" id="editor" hidden spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Start typing…" aria-label="File editor"></textarea>
 
-            <!-- Visual preview -->
             <div class="render-view" id="renderView" hidden>
               <div class="render-bar">
                 <span class="render-chip" id="renderChip">Preview</span>
@@ -818,7 +811,6 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
         </div>
       </section>
 
-      <!-- ── Paste buffer pane ── -->
       <aside class="paste-pane" aria-label="Paste buffer">
         <div class="card">
           <header class="paste-head">
@@ -849,7 +841,6 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
   </div>
 </div>
 
-<!-- Overlays -->
 <div class="overlay" id="overlay"></div>
 <div class="drag-overlay" id="dragOverlay" aria-hidden="true">
   <div class="drag-inner">

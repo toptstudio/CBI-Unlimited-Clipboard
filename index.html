@@ -728,7 +728,7 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
               </button>
             </div>
             <div class="toolbar-actions">
-              <button class="btn" id="copyBtn" disabled title="Stream this file to the clipboard in 900 KB chunks">
+              <button class="btn" id="copyBtn" disabled title="Stream this file to the clipboard in 999 KB chunks">
                 <svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span class="label">Copy</span>
               </button>
@@ -780,7 +780,7 @@ body, .sidebar, .topbar, .card, .statusbar, .toolbar, .render-bar, .side-footer,
                 <svg class="i" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
               </span>
               <h3 class="empty-title">Your library is empty</h3>
-              <p class="empty-text">Add text files — or drag &amp; drop them anywhere. Files stream in 900&nbsp;KB chunks, and HTML / SVG / Android XML get full visual previews. Nothing leaves your device.</p>
+              <p class="empty-text">Add text files — or drag &amp; drop them anywhere. Files stream in 999&nbsp;KB chunks, and HTML / SVG / Android XML get full visual previews. Nothing leaves your device.</p>
               <button class="btn btn-primary" id="emptyAddBtn">
                 <svg class="i" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 <span class="label">Add Files</span>
@@ -1801,7 +1801,7 @@ async function renderCurrent() {
     renderPreview(rec);
     el.preview.scrollTop = 0;
     const truncated = !rec.dirty && !rec.fullLoaded && rec.size > CONFIG.PREVIEW_BYTES;
-    setStatus(`${rec.name} — ready${truncated ? ' · previewing first 900 KB' : ''}`);
+    setStatus(`${rec.name} — ready${truncated ? ' · previewing first 999 KB' : ''}`);
   }
   updateDocStats();
   updateSearchUI();

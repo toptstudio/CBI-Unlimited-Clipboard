@@ -15,9 +15,9 @@
 - **Full editor** – Edit files inline with search & replace (with match counter).
 - **Paste buffer** – Paste text, then replace or directly overwrite the current file.
 - **Zero permissions** – Uses the browser's File API. No internet, no storage access requests.
-- **100% offline** – Everything runs locally. Your data never leaves your device.
+- **Offline-ready** – The app shell is cached after the first successful online visit; file processing stays local. Your data never leaves your device.
 - **Light / Dark theme** – Follows your system preference; toggle manually.
-- **Single file** – Just `index.html`. No dependencies, no build tools.
+- **No build tools or app dependencies** – The application logic remains in `index.html`; a small service worker and web manifest provide offline support.
 
 ---
 

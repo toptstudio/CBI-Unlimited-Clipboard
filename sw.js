@@ -1,4 +1,5 @@
 const CACHE_NAME = 'cbi-unlimited-clipboard-v1';
+const NAVIGATION_TIMEOUT_MS = 500;
 const APP_BASE = new URL(self.registration.scope);
 const APP_SHELL = [
   APP_BASE.href,
@@ -27,6 +28,16 @@ self.addEventListener('activate', event => {
   })());
 });
 
+async function fetchWithTimeout(request, timeoutMs) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(request, { signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -39,7 +50,7 @@ self.addEventListener('fetch', event => {
 
     if (request.mode === 'navigate') {
       try {
-        const response = await fetch(request);
+        const response = await fetchWithTimeout(request, NAVIGATION_TIMEOUT_MS);
         if (response && response.ok) {
           await cache.put(request, response.clone());
         }

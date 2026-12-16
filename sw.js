@@ -7,6 +7,28 @@ const APP_SHELL = [
   new URL('manifest.webmanifest', APP_BASE).href,
   new URL('icon.svg', APP_BASE).href
 ];
+const CACHEABLE_URLS = new Set(APP_SHELL);
+const CACHE_IGNORED_PATHS = new Set([
+  'README.md',
+  'LICENSE',
+  'robots.txt',
+  'sitemap.xml',
+  'sw.js'
+]);
+
+function isIgnoredResource(url) {
+  const basePath = APP_BASE.pathname;
+  const relativePath = url.pathname.startsWith(basePath)
+    ? url.pathname.slice(basePath.length)
+    : url.pathname;
+
+  return CACHE_IGNORED_PATHS.has(relativePath) || relativePath.startsWith('assets/');
+}
+
+function isAppNavigation(url) {
+  return url.pathname === APP_BASE.pathname ||
+    url.href === new URL('index.html', APP_BASE).href;
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -38,6 +60,14 @@ async function fetchWithTimeout(request, timeoutMs) {
   }
 }
 
+async function fetchWithoutCaching(request) {
+  try {
+    return await fetch(request);
+  } catch {
+    return new Response('', { status: 504, statusText: 'Offline' });
+  }
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -51,7 +81,7 @@ self.addEventListener('fetch', event => {
     if (request.mode === 'navigate') {
       try {
         const response = await fetchWithTimeout(request, NAVIGATION_TIMEOUT_MS);
-        if (response && response.ok) {
+        if (response && response.ok && isAppNavigation(requestUrl) && !isIgnoredResource(requestUrl)) {
           await cache.put(request, response.clone());
         }
         return response;
@@ -62,7 +92,11 @@ self.addEventListener('fetch', event => {
       }
     }
 
-    const cached = await cache.match(request, { ignoreSearch: true });
+    if (isIgnoredResource(requestUrl) || !CACHEABLE_URLS.has(requestUrl.href)) {
+      return fetchWithoutCaching(request);
+    }
+
+    const cached = await cache.match(request);
     if (cached) return cached;
 
     try {

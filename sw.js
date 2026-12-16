@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cbi-unlimited-clipboard-v1';
+const CACHE_NAME = 'cbi-unlimited-clipboard-v2';
 const NAVIGATION_TIMEOUT_MS = 500;
 const APP_BASE = new URL(self.registration.scope);
 const APP_SHELL = [

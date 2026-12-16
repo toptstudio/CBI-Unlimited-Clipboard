@@ -29,7 +29,7 @@ jobs:
 
       - name: Minify and verify the single-file app
         run: |
-          cat > /tmp/minify-cbi.cjs <<'NODE'
+          cat > minify-cbi.cjs <<'NODE'
           const fs = require('node:fs');
           const { minify } = require('html-minifier-terser');
           const terser = require('terser');
@@ -160,12 +160,13 @@ jobs:
             process.exit(1);
           });
           NODE
-          node /tmp/minify-cbi.cjs
+          node minify-cbi.cjs
 
       - name: Commit only the minified app file and remove this temporary workflow
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f minify-cbi.cjs
           git add index.html
           git rm .github/workflows/cbi-minify-temporary.yml
           git commit -m "Minify CBI HTML CSS and JavaScript safely"

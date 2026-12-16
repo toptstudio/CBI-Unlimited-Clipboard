@@ -85,16 +85,18 @@ CBI-Unlimited-Clipboard/
 Contributions are welcome!
 
 1. Fork the repo
-2. Create a branch (`git checkout -b feature/amazing`)
-3. Commit your changes (`git commit -m 'Add something amazing'`)
-4. Push (`git push origin feature/amazing`)
+2. Create a branch
+3. Commit your changes
+4. Push
 5. Open a Pull Request
 
 ---
 
 ## License
 
-Distributed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+Distributed under the **MIT License**.
+
+See the [LICENSE](LICENSE) file for details.
 
 ---
 

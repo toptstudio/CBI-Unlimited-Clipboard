@@ -68,9 +68,14 @@ Or download [`index.html`](https://raw.githubusercontent.com/toptstudio/CBI-Unli
 
 ```
 CBI-Unlimited-Clipboard/
-├── index.html          # The entire application
-├── LICENSE             # MIT License
-└── README.md           # This file
+├── index.html           # Application, styles, and logic
+├── sw.js                # Offline app-shell caching
+├── manifest.webmanifest # PWA metadata
+├── icon.svg             # App icon
+├── robots.txt           # Crawler guidance for root deployments
+├── sitemap.xml          # Canonical GitHub Pages URL
+├── LICENSE              # MIT License
+└── README.md            # This file
 ```
 
 ---

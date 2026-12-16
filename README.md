@@ -1,4 +1,4 @@
-# CBI — Unlimited Clipboard
+# CBI Unlimited Clipboard
 
 **Stream text files of any size to your clipboard, chunk by chunk. No limits. No uploads. No permissions.**
 
@@ -9,15 +9,60 @@
 
 ## Features
 
-- **Unlimited file size** – Copy 10 MB, 100 MB, or larger. The chunk engine splits files into ~1 MB pieces.
-- **Live progress** – See `Next ▸ 2.7 MB / 5.0 MB` – paste, tap, repeat.
-- **Visual previews** – Renders **HTML**, **SVG**, and **Android XML** layouts in real time.
-- **Full editor** – Edit files inline with search & replace (with match counter).
-- **Paste buffer** – Paste text, then replace or directly overwrite the current file.
-- **Zero permissions** – Uses the browser's File API. No internet, no storage access requests.
-- **Offline-ready** – The app shell is cached after the first successful online visit; file processing stays local. Your data never leaves your device.
-- **Light / Dark theme** – Follows your system preference; toggle manually.
-- **No build tools or app dependencies** – The application logic remains in `index.html`; a small service worker and web manifest provide offline support.
+- **Unlimited file size**
+
+  Copy 10 MB, 100 MB, or larger. The chunk engine splits files into ~1 MB pieces.
+
+
+
+- **Live progress**
+
+  See `Next ▸ 2.7 MB / 5.0 MB` paste, tap, repeat.
+
+
+
+- **Visual previews**
+
+  Renders **HTML**, **SVG**, and **Android XML** layouts in real time.
+
+
+
+- **Full editor**
+
+  Edit files inline with search & replace.
+
+
+
+- **Paste buffer**
+
+  Paste text, then replace or directly overwrite the current file.
+
+
+
+- **Zero permissions**
+
+  Uses the browser's File API. No internet, no storage access requests.
+
+
+
+- **Offline-ready**
+
+  The app shell is cached after the first successful online visit; file processing stays local. Your data never leaves your device.
+
+
+
+- **Light / Dark theme**
+
+  Follows your system preference; toggle manually.
+
+
+
+- **No build tools or app dependencies**
+
+  The application logic remains in `index.html`; a small service worker and web manifest provide offline support.
+
+
+  
 
 ---
 
@@ -57,10 +102,29 @@ Or download [`index.html`](https://raw.githubusercontent.com/toptstudio/CBI-Unli
 
 ## Tech Stack
 
-- **HTML5** – semantic structure
-- **CSS3** – custom properties for theming, flexbox/grid
-- **Vanilla JavaScript (ES6)** – no frameworks, no libraries
-- **Web APIs** – `navigator.clipboard`, `File API`, `Blob`, `Storage Access API`
+- **HTML5**
+
+  Semantic structure
+
+
+  
+- **CSS3**
+  
+  Custom properties for theming, flexbox/grid
+
+
+  
+- **Vanilla JavaScript**
+
+  No frameworks, no libraries
+
+
+  
+- **Web APIs**
+
+  `Storage Access API`, `File API`, `navigator.clipboard`, `Blob`
+
+
 
 ---
 
@@ -100,4 +164,4 @@ See the [LICENSE](LICENSE) file for details.
 
 ---
 
-**Enjoy unlimited clipboard power – chunk by chunk.**
+**Enjoy unlimited clipboard power chunk by chunk.**

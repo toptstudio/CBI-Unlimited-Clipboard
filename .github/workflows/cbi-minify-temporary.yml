@@ -39,16 +39,23 @@ jobs:
             const file = 'index.html';
             const original = fs.readFileSync(file, 'utf8');
 
-            const svgBlocks = [];
-            const protectedHtml = original.replace(/<svg\\b[\\s\\S]*?<\\/svg\\s*>/gi, block => {
-              const id = svgBlocks.length;
-              svgBlocks.push(block);
-              return `<!--CBI_SVG_PRESERVE_${id}-->`;
+            const protectedBlocks = [];
+            const protectedHtml = original.replace(/<(svg|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, block => {
+              const id = protectedBlocks.length;
+              protectedBlocks.push({ tag: (block.match(/^<([a-z]+)/i) || [])[1].toLowerCase(), block });
+              return \`<!--CBI_BLOCK_PRESERVE_\${id}-->\`;
             });
 
-            const originalSvgCount = (original.match(/<svg\\b/gi) || []).length;
-            if (svgBlocks.length !== originalSvgCount || originalSvgCount !== (original.match(/<\\/svg\\s*>/gi) || []).length) {
-              throw new Error('SVG block protection did not account for every inline SVG; aborting.');
+            const expectedCounts = {
+              svg: (original.match(/<svg\b/gi) || []).length,
+              textarea: (original.match(/<textarea\b/gi) || []).length
+            };
+            for (const tag of Object.keys(expectedCounts)) {
+              const closeCount = (original.match(new RegExp(\`</\${tag}\\\\s*>\`, 'gi')) || []).length;
+              const protectedCount = protectedBlocks.filter(item => item.tag === tag).length;
+              if (protectedCount !== expectedCounts[tag] || closeCount !== expectedCounts[tag]) {
+                throw new Error(\`Could not protect every <\${tag}> block; aborting.\`);
+              }
             }
 
             const options = {
@@ -75,32 +82,43 @@ jobs:
             };
 
             let output = await minify(protectedHtml, options);
-
-            for (let i = 0; i < svgBlocks.length; i++) {
-              const token = `<!--CBI_SVG_PRESERVE_${i}-->`;
-              if (!output.includes(token)) throw new Error(`Lost protected SVG block ${i}; aborting.`);
-              output = output.replace(token, svgBlocks[i]);
+            for (let i = 0; i < protectedBlocks.length; i++) {
+              const token = \`<!--CBI_BLOCK_PRESERVE_\${i}-->\`;
+              if (!output.includes(token)) throw new Error(\`Lost protected block \${i}; aborting.\`);
+              output = output.replace(token, protectedBlocks[i].block);
             }
 
-            const getSvgBlocks = html => [...html.matchAll(/<svg\\b[\\s\\S]*?<\\/svg\\s*>/gi)].map(m => m[0]);
-            const finalSvgs = getSvgBlocks(output);
-            if (JSON.stringify(finalSvgs) !== JSON.stringify(svgBlocks)) {
-              throw new Error('Inline SVG content changed; aborting.');
+            const getBlocks = (html, tag) => {
+              const pattern = tag === 'svg'
+                ? /<svg\b[\s\S]*?<\/svg\s*>/gi
+                : /<textarea\b[^>]*>[\s\S]*?<\/textarea\s*>/gi;
+              return [...html.matchAll(pattern)].map(match => match[0]);
+            };
+            for (const tag of ['svg', 'textarea']) {
+              const before = getBlocks(original, tag);
+              const after = getBlocks(output, tag);
+              if (JSON.stringify(before) !== JSON.stringify(after)) {
+                throw new Error(\`The original <\${tag}> content changed; aborting.\`);
+              }
             }
 
             const visibleText = html => html
-              .replace(/<svg\\b[\\s\\S]*?<\\/svg\\s*>/gi, ' ')
-              .replace(/<(script|style)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, ' ')
-              .replace(/<!--[\\s\\S]*?-->/g, ' ')
+              .replace(/<(svg|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+              .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+              .replace(/<!--[\s\S]*?-->/g, ' ')
               .replace(/<[^>]+>/g, ' ')
-              .replace(/\\s+/g, ' ')
+              .replace(/\s+/g, ' ')
               .trim();
             if (visibleText(original) !== visibleText(output)) {
               throw new Error('Visible HTML text changed during minification; aborting.');
             }
 
-            const extractBlocks = (html, tag) =>
-              [...html.matchAll(new RegExp(`<${tag}\\\\b[^>]*>([\\\\s\\\\S]*?)<\\\\/${tag}\\\\s*>`, 'gi'))].map(m => m[1]);
+            const extractBlocks = (html, tag) => {
+              const pattern = tag === 'script'
+                ? /<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi
+                : /<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi;
+              return [...html.matchAll(pattern)].map(match => match[1]);
+            };
             const originalScripts = extractBlocks(original, 'script');
             const finalScripts = extractBlocks(output, 'script');
             const originalStyles = extractBlocks(original, 'style');
@@ -118,10 +136,10 @@ jobs:
             }
             for (const css of finalStyles) {
               const parsed = new CleanCSS({ level: 0 }).minify(css);
-              if (parsed.errors.length) throw new Error(parsed.errors.join('\\n'));
+              if (parsed.errors.length) throw new Error(parsed.errors.join('\n'));
             }
 
-            const aiPattern = /\\b(?:AI|ChatGPT|OpenAI|GPT|Claude|Gemini|Copilot)\\b|\\bAI[\\s-]generated\\b|\\bthat\\s+added\\b/i;
+            const aiPattern = /\b(?:AI|ChatGPT|OpenAI|GPT|Claude|Gemini|Copilot)\b|\bAI[\s-]generated\b|\bthat\s+added\b/i;
             if (aiPattern.test(output)) throw new Error('AI-attribution text remains; aborting.');
 
             if (output.length >= original.length) throw new Error('Output did not become smaller; aborting.');
@@ -130,7 +148,8 @@ jobs:
               originalBytes: Buffer.byteLength(original),
               minifiedBytes: Buffer.byteLength(output),
               reductionPercent: Number(((1 - Buffer.byteLength(output) / Buffer.byteLength(original)) * 100).toFixed(2)),
-              inlineSvgBlocksPreserved: finalSvgs.length,
+              inlineSvgBlocksPreserved: expectedCounts.svg,
+              textareasPreserved: expectedCounts.textarea,
               inlineScriptsParsed: finalScripts.length,
               inlineStylesParsed: finalStyles.length,
               visibleText: 'unchanged'

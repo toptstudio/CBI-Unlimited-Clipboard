@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toptstudio.github.io/CBI-Unlimited-Clipboard/" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
 <title>CBI — Clipboard Interface</title>
   <meta name="google-site-verification" content="ViTr8FLhE26he7eZkgC0wPBn3iAiixocOQ7C7f8VST4" />
 <meta name="description" content="CBI PRO — stream text files of any size to your clipboard, chunk by chunk. Visual previews for HTML, SVG and Android XML. 100% local, zero permissions." />
@@ -2262,6 +2266,12 @@ setActiveTab('view');
 updateChrome();
 onPasteInput();
 setStatus('Ready — add files to get started.');
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

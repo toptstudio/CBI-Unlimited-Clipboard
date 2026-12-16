@@ -43,19 +43,20 @@ jobs:
             const protectedHtml = original.replace(/<(svg|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, block => {
               const id = protectedBlocks.length;
               protectedBlocks.push({ tag: (block.match(/^<([a-z]+)/i) || [])[1].toLowerCase(), block });
-              return \`<!--CBI_BLOCK_PRESERVE_\${id}-->\`;
+              return '<!--CBI_BLOCK_PRESERVE_' + id + '-->';
             });
 
             const expectedCounts = {
               svg: (original.match(/<svg\b/gi) || []).length,
               textarea: (original.match(/<textarea\b/gi) || []).length
             };
-            for (const tag of Object.keys(expectedCounts)) {
-              const closeCount = (original.match(new RegExp(\`</\${tag}\\\\s*>\`, 'gi')) || []).length;
-              const protectedCount = protectedBlocks.filter(item => item.tag === tag).length;
-              if (protectedCount !== expectedCounts[tag] || closeCount !== expectedCounts[tag]) {
-                throw new Error(\`Could not protect every <\${tag}> block; aborting.\`);
-              }
+            const svgCloseCount = (original.match(/<\/svg\s*>/gi) || []).length;
+            const textareaCloseCount = (original.match(/<\/textarea\s*>/gi) || []).length;
+            if (protectedBlocks.filter(x => x.tag === 'svg').length !== expectedCounts.svg ||
+                svgCloseCount !== expectedCounts.svg ||
+                protectedBlocks.filter(x => x.tag === 'textarea').length !== expectedCounts.textarea ||
+                textareaCloseCount !== expectedCounts.textarea) {
+              throw new Error('Could not protect every SVG/textarea block; aborting.');
             }
 
             const options = {
@@ -83,8 +84,8 @@ jobs:
 
             let output = await minify(protectedHtml, options);
             for (let i = 0; i < protectedBlocks.length; i++) {
-              const token = \`<!--CBI_BLOCK_PRESERVE_\${i}-->\`;
-              if (!output.includes(token)) throw new Error(\`Lost protected block \${i}; aborting.\`);
+              const token = '<!--CBI_BLOCK_PRESERVE_' + i + '-->';
+              if (!output.includes(token)) throw new Error('Lost protected block ' + i + '; aborting.');
               output = output.replace(token, protectedBlocks[i].block);
             }
 
@@ -98,7 +99,7 @@ jobs:
               const before = getBlocks(original, tag);
               const after = getBlocks(output, tag);
               if (JSON.stringify(before) !== JSON.stringify(after)) {
-                throw new Error(\`The original <\${tag}> content changed; aborting.\`);
+                throw new Error('The original <' + tag + '> content changed; aborting.');
               }
             }
 

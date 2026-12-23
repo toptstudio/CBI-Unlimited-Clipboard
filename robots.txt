@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toptstudio.github.io/CBI-Unlimited-Clipboard/sitemap.xml
+Sitemap: https://cbi.toptstudio.workers.dev/sitemap.xml

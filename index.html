@@ -120,66 +120,26 @@ button{font:inherit}
 .button:hover{transform:translateY(-2px);border-color:var(--accent-hover);background:var(--accent-hover);color:var(--button-text);text-decoration:none;box-shadow:0 8px 19px rgba(81,72,201,.2)}
 .button:active{transform:translateY(0)}
 .button svg{width:17px;height:17px;flex:0 0 17px}
-.button-hero{border-color:#fff;background:#fff;color:#171b35}
-.button-hero:hover{border-color:#e8e8ff;background:#e8e8ff;color:#171b35}
 .button-quiet{border-color:var(--line-strong);background:transparent;color:var(--text);box-shadow:none}
 .button-quiet:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);box-shadow:none}
-.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:clamp(30px,5vw,66px);align-items:center;margin:22px auto 0;padding:clamp(30px,5vw,62px);overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:30px;background:radial-gradient(ellipse at 78% 4%,rgba(112,103,232,.22),transparent 26rem),linear-gradient(135deg,var(--hero),var(--hero-deep));color:var(--hero-ink);box-shadow:var(--shadow)}
-.hero:before{content:"";position:absolute;z-index:-1;right:-170px;bottom:-240px;width:490px;height:490px;border:1px solid rgba(222,224,255,.13);border-radius:50%;box-shadow:0 0 0 45px rgba(222,224,255,.025),0 0 0 92px rgba(222,224,255,.018);pointer-events:none}
-.hero-copy{max-width:650px}
-.hero-kicker{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;color:#d7d7ff;font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.kicker-dot{width:7px;height:7px;border-radius:50%;background:#a9a2ff;box-shadow:0 0 0 4px rgba(169,162,255,.15)}
-.hero h1{max-width:12ch;margin:0 0 19px;color:#fff;font-size:clamp(2.6rem,5.6vw,4.55rem);font-weight:790;line-height:1.02;letter-spacing:-.052em;text-wrap:balance}
-.hero-lead{max-width:62ch;margin:0;color:var(--hero-muted);font-size:clamp(1rem,1.45vw,1.16rem);line-height:1.75}
-.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
-.hero-link{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 7px;color:#e1e3f7;font-size:.9rem;font-weight:680;text-decoration:none}
-.hero-link:hover{color:#fff;text-decoration:underline}
-.hero-local{display:flex;align-items:flex-start;gap:10px;max-width:58ch;margin:22px 0 0;color:#c7d0e7;font-size:.83rem;line-height:1.55}
-.hero-local svg{width:17px;height:17px;flex:0 0 17px;margin-top:2px;color:#a9a2ff}
-.workflow-demo{position:relative;padding:20px;border:1px solid var(--hero-line);border-radius:20px;background:var(--hero-card);box-shadow:0 16px 36px rgba(0,0,0,.15)}
-.demo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--hero-line)}
-.demo-brand{display:flex;align-items:center;gap:8px;color:#f3f3ff;font-size:.73rem;font-weight:800;letter-spacing:.09em}
-.demo-brand-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#7770e7;color:white;font-size:.7rem}
-.demo-status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid rgba(190,202,238,.19);border-radius:999px;color:#d8def0;font-size:.67rem;font-weight:730}
-.demo-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#7fe0b0}
-.demo-file{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 15px}
-.demo-file-info{display:flex;align-items:center;gap:11px;min-width:0}
-.demo-file-icon{display:grid;place-items:center;width:38px;height:40px;border:1px solid var(--hero-line);border-radius:10px;color:#ccc8ff}
-.demo-file-icon svg{width:19px;height:19px}
-.demo-file-name{min-width:0}
-.demo-file-name strong{display:block;overflow:hidden;color:#fff;font-size:.9rem;text-overflow:ellipsis;white-space:nowrap}
-.demo-file-name small{display:block;margin-top:2px;color:#bdc7df;font-size:.71rem}
-.demo-file-size{flex:0 0 auto;color:#d0d5eb;font-size:.76rem;font-weight:730}
-.demo-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 10px;color:#dce0f4;font-size:.75rem;font-weight:760}
-.demo-label span:last-child{color:#bfc7df;font-size:.7rem;font-weight:600}
-.demo-progress{height:7px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.13)}
-.demo-progress span{display:block;width:40%;height:100%;border-radius:inherit;background:#aaa3ff}
-.demo-steps{display:grid;gap:8px;margin-top:16px}
-.demo-step{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--hero-line);border-radius:11px;background:rgba(255,255,255,.035)}
-.demo-step-number{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(170,163,255,.14);color:#dad7ff;font-size:.7rem;font-weight:800}
-.demo-step strong{display:block;color:#f0f1fb;font-size:.77rem}
-.demo-step small{display:block;margin-top:1px;color:#bfc8df;font-size:.67rem}
-.demo-step-state{color:#c6c4ff;font-size:.68rem;font-weight:740}
-.demo-caption{margin:13px 0 0;color:#b6c1db;font-size:.69rem;line-height:1.5}
-.trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 auto 58px;padding:20px 0;border-bottom:1px solid var(--line)}
-.trust-item{display:flex;align-items:center;gap:11px;padding:3px 24px;border-right:1px solid var(--line)}
-.trust-item:first-child{padding-left:5px}
-.trust-item:last-child{border-right:0}
-.trust-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--surface-tint);color:var(--accent-ink)}
-.trust-icon svg{width:18px;height:18px}
-.trust-item strong{display:block;color:var(--text);font-size:.85rem}
-.trust-item small{display:block;margin-top:1px;color:var(--muted);font-size:.75rem;line-height:1.4}
+.page-intro{max-width:980px;margin:42px auto 38px;padding:12px 0 34px;border-bottom:1px solid var(--line)}
+.intro-content{max-width:72ch}
+.page-intro h1{max-width:18ch;margin:0 0 18px;color:var(--text);font-size:clamp(2.3rem,5.1vw,4.05rem);font-weight:790;line-height:1.06;letter-spacing:-.045em;text-wrap:balance}
+.page-intro-lead{max-width:68ch;margin:0;color:var(--body);font-size:clamp(1.04rem,1.45vw,1.2rem);line-height:1.82}
+.intro-actions{display:flex;align-items:center;flex-wrap:wrap;gap:21px;margin-top:24px}
+.intro-link{display:inline-flex;align-items:center;gap:7px;min-height:48px;color:var(--accent-ink);font-size:.91rem;font-weight:730;text-decoration:none}
+.intro-link:hover{text-decoration:underline;text-underline-offset:4px}
+.intro-note{margin:17px 0 0;color:var(--muted);font-size:.83rem;line-height:1.6}
 .page-grid{display:grid;grid-template-columns:minmax(0,74ch) 248px;gap:48px;align-items:start;justify-content:center;padding-bottom:82px}
 .article{min-width:0;width:100%;max-width:74ch}
 .guide-section{padding:39px 0;border-bottom:1px solid var(--line);scroll-margin-top:99px}
 .guide-section:first-child{padding-top:0}
 .guide-section:last-child{padding-bottom:0;border-bottom:0}
-.section-eyebrow{margin:0 0 10px;color:var(--accent-ink);font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
 h2{max-width:24ch;margin:0 0 14px;color:var(--text);font-size:clamp(1.55rem,2.5vw,2rem);font-weight:790;line-height:1.17;letter-spacing:-.038em;text-wrap:balance}
 h3{margin:22px 0 7px;color:var(--text);font-size:1rem;font-weight:760;line-height:1.4}
 p{margin:0 0 14px}
 .section-intro{max-width:70ch;margin:0;color:var(--body);font-size:1rem;line-height:1.8}
-.article p:not(.section-eyebrow):not(.section-intro){color:var(--body);line-height:1.78}
+.article p:not(.section-intro){color:var(--body);line-height:1.78}
 .article p:last-child{margin-bottom:0}
 .toc-aside{position:sticky;top:98px}
 .toc-box{padding:17px 15px 15px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--soft-shadow)}
@@ -256,10 +216,8 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
 .to-top:hover{color:var(--accent-ink)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:960px){
- .hero{grid-template-columns:minmax(0,1fr);gap:30px}
- .hero-copy{max-width:760px}
- .hero h1{max-width:15ch}
- .workflow-demo{max-width:640px}
+ .page-intro{margin-top:34px;padding-bottom:30px}
+ .page-intro h1{max-width:17ch}
  .page-grid{grid-template-columns:minmax(0,1fr);gap:20px}
  .toc-aside{position:static;grid-row:1}
  .article{grid-row:2}
@@ -278,18 +236,12 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
  .header-actions{margin-left:auto}
  .theme-toggle{min-height:40px;padding:7px 9px;font-size:.77rem}
  .header-actions .button{min-height:40px;padding:8px 11px;font-size:.8rem}
- .hero{gap:24px;margin-top:12px;padding:25px 20px;border-radius:22px}
- .hero h1{max-width:13ch;font-size:clamp(2.35rem,10vw,3.45rem)}
- .hero-lead{font-size:.98rem}
- .hero-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:22px}
- .hero-actions .button,.hero-actions .hero-link{width:100%;justify-content:center}
- .hero-link{min-height:42px}
- .workflow-demo{padding:15px}
- .demo-file{padding:15px 0 13px}
- .trust-strip{grid-template-columns:1fr;gap:0;margin-bottom:43px;padding:10px 0}
- .trust-item,.trust-item:first-child{padding:12px 4px;border-right:0;border-bottom:1px solid var(--line)}
- .trust-item:last-child{border-bottom:0}
- .trust-item small{font-size:.78rem}
+ .page-intro{margin-top:28px;padding-bottom:25px}
+ .page-intro h1{font-size:clamp(2.15rem,9.4vw,3.15rem)}
+ .page-intro-lead{font-size:1.02rem}
+ .intro-actions{align-items:flex-start;flex-direction:column;gap:8px;margin-top:20px}
+ .intro-actions .button,.intro-link{width:100%;justify-content:center}
+ .intro-note{font-size:.8rem}
  .page-grid{padding-bottom:55px}
  .toc-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .toc-list a{font-size:.79rem}
@@ -318,7 +270,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
 @media(max-width:360px){
  .main-nav a{padding-inline:6px;font-size:.74rem}
  .theme-toggle .theme-label{display:none}
- .hero h1{font-size:2.2rem}
+ .page-intro h1{font-size:2.1rem}
  .demo-status{font-size:.61rem}
  .toc-list{grid-template-columns:1fr 1fr}
 }
@@ -353,52 +305,15 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
 </header>
 
 <main id="main-content">
- <section class="hero wrap" aria-labelledby="page-title">
-  <div class="hero-copy">
-   <p class="hero-kicker"><span class="kicker-dot" aria-hidden="true"></span> A focused browser workspace</p>
-   <h1 id="page-title">Big text. Smaller steps. More control.</h1>
-   <p class="hero-lead">Open large text files, make edits, inspect supported formats and move long content through your clipboard in ordered chunks — all from one browser workspace.</p>
-   <div class="hero-actions">
-    <a class="button button-hero" href="app.html">Open CBI Clipboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="hero-link" href="#how-to">Learn the workflow <span aria-hidden="true">→</span></a>
+ <section class="page-intro wrap" aria-labelledby="page-title">
+  <div class="intro-content">
+   <h1 id="page-title">Work with large text files, one chunk at a time.</h1>
+   <p class="page-intro-lead">CBI Unlimited Clipboard lets you open, edit and preview text files, then copy large content in smaller, ordered chunks. Use this guide to learn each workflow, understand supported formats and know where browser limits apply.</p>
+   <div class="intro-actions">
+    <a class="button" href="app.html">Open CBI Clipboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="intro-link" href="#how-to">Start with the step-by-step guide <span aria-hidden="true">→</span></a>
    </div>
-   <p class="hero-local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Selected files are processed in your browser. File contents are not uploaded to a Topt Studio file-processing server.</span></p>
-  </div>
-  <div class="workflow-demo" role="group" aria-label="Illustration of the chunked copy workflow">
-   <div class="demo-top">
-    <div class="demo-brand"><span class="demo-brand-mark">C</span> CBI WORKSPACE</div>
-    <span class="demo-status">Local file workflow</span>
-   </div>
-   <div class="demo-file">
-    <div class="demo-file-info">
-     <span class="demo-file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
-     <span class="demo-file-name"><strong>large-text-file.txt</strong><small>Illustrative example · 5 chunks</small></span>
-    </div>
-    <span class="demo-file-size">~5 MB</span>
-   </div>
-   <div class="demo-label"><span>CHUNK 02 OF 05</span><span>About 1 MB per chunk</span></div>
-   <div class="demo-progress" aria-hidden="true"><span></span></div>
-   <div class="demo-steps">
-    <div class="demo-step"><span class="demo-step-number">01</span><span><strong>Copy a chunk</strong><small>Move a manageable section</small></span><span class="demo-step-state">Done</span></div>
-    <div class="demo-step"><span class="demo-step-number">02</span><span><strong>Paste it in order</strong><small>Let the destination accept it</small></span><span class="demo-step-state">Current</span></div>
-    <div class="demo-step"><span class="demo-step-number">03</span><span><strong>Continue to the next</strong><small>Repeat until the file is complete</small></span><span class="demo-step-state">Next</span></div>
-   </div>
-   <p class="demo-caption">Illustrative workflow — actual progress depends on the selected file and browser.</p>
-  </div>
- </section>
-
- <section class="trust-strip wrap" aria-label="Key product details">
-  <div class="trust-item">
-   <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-   <span><strong>Browser-based file handling</strong><small>Selected files stay in the browser workflow.</small></span>
-  </div>
-  <div class="trust-item">
-   <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></span>
-   <span><strong>Chunked clipboard copying</strong><small>About 1 MB in each copy step.</small></span>
-  </div>
-  <div class="trust-item">
-   <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h8"/></svg></span>
-   <span><strong>Useful format previews</strong><small>HTML, SVG and supported Android XML.</small></span>
+   <p class="intro-note">Selected file contents are processed in your browser, not uploaded to a Topt Studio file-processing server.</p>
   </div>
  </section>
 
@@ -429,14 +344,14 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
 
   <article class="article" aria-label="CBI Unlimited Clipboard user guide">
    <section class="guide-section" id="overview">
-    <p class="section-eyebrow">Start here</p>
+    
     <h2>A practical workspace for large text.</h2>
     <p class="section-intro">Some files are too large to copy comfortably in one operation. CBI splits a selected file into smaller clipboard chunks and brings file viewing, editing, search and preview into one browser-based workspace.</p>
     <p>Use it to move long text between applications, inspect configuration files, update source snippets, or review HTML, SVG and supported Android XML. It is a browser utility — not cloud storage, a remote file manager or an Android emulator.</p>
    </section>
 
    <section class="guide-section" id="features">
-    <p class="section-eyebrow">Workspace capabilities</p>
+    
     <h2>One place for the everyday file workflow.</h2>
     <p class="section-intro">The workspace is organized around a few practical jobs, so you can move from inspecting a file to changing or copying its contents without switching tools.</p>
     <div class="feature-ledger">
@@ -460,7 +375,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
    </section>
 
    <section class="guide-section" id="how-to">
-    <p class="section-eyebrow">Step-by-step guide</p>
+    
     <h2>From file to finished paste.</h2>
     <p class="section-intro">Follow the workflow in order. These steps match the main controls in the CBI workspace.</p>
     <ol class="step-list">
@@ -478,7 +393,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
    </section>
 
    <section class="guide-section" id="previews">
-    <p class="section-eyebrow">Supported formats</p>
+    
     <h2>Preview the formats CBI recognizes.</h2>
     <p class="section-intro">Preview support is designed for common web markup and selected Android XML structures. It is a browser-based approximation, not a full runtime for every format.</p>
     <table class="format-table">
@@ -493,7 +408,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
    </section>
 
    <section class="guide-section" id="large-files">
-    <p class="section-eyebrow">Size and performance</p>
+    
     <h2>Working with very large files.</h2>
     <p>CBI currently copies content in chunks of about <b>1 MB</b>. Chunking reduces the amount of text handled in each clipboard operation, but it does not remove every practical limit. The browser, device memory, clipboard implementation and destination application can each impose limits.</p>
     <div class="chunk-flow" role="group" aria-label="Recommended chunk copying sequence">
@@ -508,7 +423,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
    </section>
 
    <section class="guide-section" id="paste-buffer">
-    <p class="section-eyebrow">More ways to work</p>
+    
     <h2>Use the Paste Buffer when text starts outside CBI.</h2>
     <p class="section-intro">Paste Buffer gives you a place to bring copied text into the workspace and choose what happens next.</p>
     <div class="paste-grid">
@@ -531,7 +446,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
    </section>
 
    <section class="guide-section" id="troubleshooting">
-    <p class="section-eyebrow">Troubleshooting</p>
+    
     <h2>When something does not work.</h2>
     <p class="section-intro">Start with the symptom that best matches what you see.</p>
     <div class="faq-list">
@@ -543,14 +458,14 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
    </section>
 
    <section class="guide-section" id="privacy">
-    <p class="section-eyebrow">Privacy and file handling</p>
+    
     <h2>Your files stay in your browser workflow.</h2>
     <p>CBI reads and processes selected files in your browser. The application does not upload those file contents to a Topt Studio file-processing server. Clipboard reading is initiated by your explicit action and remains subject to browser permissions and security rules.</p>
     <div class="privacy-panel"><p><b>About this guide page:</b> The informational homepage may load third-party services such as Google advertising code. That is separate from the local file-processing workflow in the tool. Read the <a href="privacy.html">CBI Clipboard privacy notice</a> for more detail about website requests, advertising and browser storage.</p></div>
    </section>
 
    <section class="guide-section" id="faq">
-    <p class="section-eyebrow">Quick answers</p>
+    
     <h2>Frequently asked questions.</h2>
     <div class="faq-list">
      <details><summary>Does CBI upload my files?</summary><p>No. Selected files are processed in your browser and are not uploaded to a Topt Studio file-processing server.</p></details>
@@ -563,7 +478,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
    </section>
 
    <section class="guide-section" id="about">
-    <p class="section-eyebrow">Topt Studio</p>
+    
     <h2>A utility built around one clear job.</h2>
     <p>CBI Unlimited Clipboard is a Topt Studio browser utility for working with large text files and clipboard content. It combines file viewing, editing, preview and chunked copy in one interface.</p>
     <div class="about-cta">

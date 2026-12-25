@@ -3,7 +3,7 @@
 **Stream text files of any size to your clipboard, chunk by chunk. No limits. No uploads. No permissions.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/demo-github.io-brightgreen)](https://toptstudio.github.io/CBI-Unlimited-Clipboard/)
+[![Live Demo](https://img.shields.io/badge/demo-github.io-brightgreen)](https://cbi.toptstudio.xyz/)
 
 ---
 
@@ -68,7 +68,7 @@
 
 ## Try It Now
 
-**[Live Demo](https://toptstudio.github.io/CBI-Unlimited-Clipboard/)**
+**[Live Demo](https://cbi.toptstudio.xyz/)**
 
 Or download [`index.html`](https://raw.githubusercontent.com/toptstudio/CBI-Unlimited-Clipboard/main/index.html) and open it in any modern browser.
 

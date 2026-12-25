@@ -454,8 +454,12 @@ body{
  .visual-diagram{grid-template-columns:1fr}
  .transfer-bridge{height:20px;transform:rotate(90deg)}
  .file-sheet{max-width:none;transform:none}
- .chunk-stack{grid-template-columns:1fr 1fr}
- .chunk-row:last-child{display:none}
+ .chunk-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .chunk-row{grid-template-columns:20px minmax(0,1fr) 10px;gap:4px;padding:6px}
+ .chunk-index{width:20px;height:20px;font-size:.54rem}
+ .chunk-copy b{font-size:.62rem}
+ .chunk-copy small{font-size:.53rem}
+ .chunk-row:last-child{display:grid;grid-column:1/-1}
  .visual-bottomline span:last-child{display:none}
 }
 @media(prefers-reduced-motion:reduce){.chunk-pulse{animation:none}}

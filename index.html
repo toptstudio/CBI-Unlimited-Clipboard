@@ -22,12 +22,10 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3231916773251192" crossorigin="anonymous"></script>
 <script>
 (function(){
-  var theme = 'light';
-  try {
-    var saved = localStorage.getItem('cbi-guide-theme');
-    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    theme = saved === 'dark' || saved === 'light' ? saved : (systemDark ? 'dark' : 'light');
-  } catch (error) {}
+  var saved = null;
+  try { saved = localStorage.getItem('cbi-guide-theme'); } catch (error) {}
+  var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = saved === 'dark' || saved === 'light' ? saved : (systemDark ? 'dark' : 'light');
   document.documentElement.dataset.theme = theme;
 })();
 </script>
@@ -57,7 +55,7 @@
  --hero-line:rgba(232,236,255,.17);
  --hero-card:rgba(255,255,255,.075);
  --hero-card-hover:rgba(255,255,255,.11);
- --focus:#ef9b35;
+ --focus:#8a4c00;
  --shadow:0 18px 55px rgba(28,38,73,.09);
  --soft-shadow:0 6px 22px rgba(28,38,73,.055);
  --radius:22px;
@@ -171,8 +169,8 @@ button{font:inherit}
 .trust-icon svg{width:18px;height:18px}
 .trust-item strong{display:block;color:var(--text);font-size:.85rem}
 .trust-item small{display:block;margin-top:1px;color:var(--muted);font-size:.75rem;line-height:1.4}
-.page-grid{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:48px;align-items:start;padding-bottom:82px}
-.article{min-width:0}
+.page-grid{display:grid;grid-template-columns:minmax(0,74ch) 248px;gap:48px;align-items:start;justify-content:center;padding-bottom:82px}
+.article{min-width:0;width:100%;max-width:74ch}
 .guide-section{padding:39px 0;border-bottom:1px solid var(--line);scroll-margin-top:99px}
 .guide-section:first-child{padding-top:0}
 .guide-section:last-child{padding-bottom:0;border-bottom:0}

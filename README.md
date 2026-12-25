@@ -1,78 +1,65 @@
 # CBI Unlimited Clipboard
 
-**Stream text files of any size to your clipboard, chunk by chunk. No limits. No uploads. No permissions.**
+**A browser-based workspace for opening, viewing, editing, previewing, and copying large text files in manageable chunks.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/demo-github.io-brightgreen)](https://cbi.toptstudio.xyz/)
+[![Live demo](https://img.shields.io/badge/live-demo-brightgreen)](https://cbi.toptstudio.xyz/)
 
-[Usage guide](#how-to-use)
+[Usage guide](https://cbi.toptstudio.xyz/)
 
 ---
 
 ## Features
 
-- **Unlimited file size**
+- **Chunked clipboard copy**
 
-  Copy 10 MB, 100 MB, or larger. The chunk engine splits files into ~1 MB pieces.
+  Copy a file in sequential chunks of about 1 MB each. The progress bar shows how much has been copied, and you control when to copy the next part.
 
+- **Large-file workflow**
 
-
-- **Live progress**
-
-  See `Next ▸ 2.7 MB / 5.0 MB` paste, tap, repeat.
-
-
+  Chunked copying reads only the portion needed for each step. Practical file-size limits still depend on the browser, device, and clipboard. View and Edit modes, as well as Copy All, may load the complete file contents into memory.
 
 - **Visual previews**
 
-  Renders **HTML**, **SVG**, and **Android XML** layouts in real time.
-
-
+  Preview supported HTML, SVG, and XML files. Visual previews are limited to 15 MiB; larger files can still be opened in View mode and copied in chunks.
 
 - **Full editor**
 
-  Edit files inline with search & replace.
-
-
+  Edit file contents with search, replace, undo, and redo.
 
 - **Paste buffer**
 
-  Paste text, then replace or directly overwrite the current file.
+  Paste text into the buffer, then replace the current file's contents or save it as an overwrite when supported.
 
+- **Browser-native file and clipboard access**
 
+  Uses the browser's file picker when available, with a standard file-input fallback. Clipboard features use browser clipboard APIs where available; reading clipboard text may require a secure context and browser permission or approval. Browser support varies.
 
-- **Zero permissions**
+- **Local file processing**
 
-  Uses the browser's File API. No internet, no storage access requests.
+  Selected file contents are processed in your browser and are not sent to a Topt Studio file-processing server.
 
+- **Offline-ready app shell**
 
+  The service worker caches the app shell after a successful online visit. Offline availability depends on the browser retaining the service-worker cache.
 
-- **Offline-ready**
+- **Light and dark themes**
 
-  The app shell is cached after the first successful online visit; file processing stays local. Your data never leaves your device.
-
-
-
-- **Light / Dark theme**
-
-  Follows your system preference; toggle manually.
-
-
+  Follows the system theme by default and supports a manual theme toggle.
 
 - **No build tools or app dependencies**
 
-  The application logic remains in `index.html`; a small service worker and web manifest provide offline support.
-
-
-  
+  The project uses plain HTML, CSS, and JavaScript without a framework or bundler.
 
 ---
 
 ## Try It Now
 
-**[Live Demo](https://cbi.toptstudio.xyz/)**
+**[Open CBI Clipboard](https://cbi.toptstudio.xyz/app.html)**
 
-Or download [`index.html`](https://raw.githubusercontent.com/toptstudio/CBI-Unlimited-Clipboard/main/index.html) and open it in any modern browser.
+Read the [usage guide](https://cbi.toptstudio.xyz/).
+
+You can also [download app.html](https://raw.githubusercontent.com/toptstudio/CBI-Unlimited-Clipboard/CBI/app.html). For the fullest browser API support, use the hosted HTTPS app.
 
 ---
 
@@ -80,15 +67,15 @@ Or download [`index.html`](https://raw.githubusercontent.com/toptstudio/CBI-Unli
 
 | Action | How to do it |
 |--------|--------------|
-| **Add files** | Tap **Add Files** or drag & drop anywhere |
-| **Select a file** | Click any file in the left sidebar |
-| **Switch modes** | Use **View / Edit / Preview** tabs |
-| **Copy a file** | Select it, tap **Copy**, follow the chunk bar |
-| **Copy all files** | Tap **Copy All** |
+| **Add files** | Tap **Add Files** or drag and drop files into the app |
+| **Select a file** | Choose a file from the left sidebar |
+| **Switch modes** | Use the **View / Edit / Preview** tabs |
+| **Copy a file** | Select it, tap **Copy**, paste the current chunk, then tap **Next** |
+| **Copy all files** | Tap **Copy All**; this loads file contents into memory |
 | **Edit a file** | Switch to **Edit** mode and start typing |
-| **Save edits** | Tap **Save** – overwrite original or download a copy |
+| **Save edits** | Tap **Save**; the app uses a supported file handle or downloads a copy |
 | **Search / Replace** | Press `Ctrl+F` / `Cmd+F` in Edit mode |
-| **Toggle theme** | Click the sun/moon icon in the top-right |
+| **Toggle theme** | Use the theme control in the top bar |
 
 ---
 
@@ -96,37 +83,18 @@ Or download [`index.html`](https://raw.githubusercontent.com/toptstudio/CBI-Unli
 
 | Shortcut | Action |
 |----------|--------|
-| `Ctrl+S` / `Cmd+S` | Save current file (Edit mode) |
-| `Ctrl+F` / `Cmd+F` | Open search bar |
-| `Esc` | Close sidebar / cancel chunk copy |
+| `Ctrl+S` / `Cmd+S` | Save the current file in Edit mode |
+| `Ctrl+F` / `Cmd+F` | Open search in Edit mode |
+| `Esc` | Close the sidebar or cancel chunk copying |
 
 ---
 
 ## Tech Stack
 
-- **HTML5**
-
-  Semantic structure
-
-
-  
-- **CSS3**
-  
-  Custom properties for theming, flexbox/grid
-
-
-  
-- **Vanilla JavaScript**
-
-  No frameworks, no libraries
-
-
-  
-- **Web APIs**
-
-  `Storage Access API`, `File API`, `navigator.clipboard`, `Blob`
-
-
+- **HTML5** — semantic page structure
+- **CSS3** — custom properties, responsive layouts, and light/dark themes
+- **Vanilla JavaScript** — no frameworks or runtime dependencies
+- **Browser APIs** — File and Blob APIs, File System Access API where supported, Clipboard API where supported, and service workers for the cached app shell
 
 ---
 
@@ -134,12 +102,15 @@ Or download [`index.html`](https://raw.githubusercontent.com/toptstudio/CBI-Unli
 
 ```
 CBI-Unlimited-Clipboard/
-├── index.html           # Application, styles, and logic
+├── index.html           # Homepage and usage guide
+├── app.html             # Clipboard application
 ├── sw.js                # Offline app-shell caching
 ├── manifest.webmanifest # PWA metadata
 ├── icon.svg             # App icon
-├── robots.txt           # Crawler guidance for root deployments
-├── sitemap.xml          # Canonical GitHub Pages URL
+├── privacy.html         # Privacy information
+├── robots.txt           # Crawler guidance
+├── sitemap.xml          # Sitemap
+├── CNAME                # Custom-domain configuration
 ├── LICENSE              # MIT License
 └── README.md            # This file
 ```
@@ -150,20 +121,14 @@ CBI-Unlimited-Clipboard/
 
 Contributions are welcome!
 
-1. Fork the repo
-2. Create a branch
-3. Commit your changes
-4. Push
-5. Open a Pull Request
+1. Fork the repository.
+2. Create a branch.
+3. Commit your changes.
+4. Push the branch.
+5. Open a pull request.
 
 ---
 
 ## License
 
-Distributed under the **MIT License**.
-
-See the [LICENSE](LICENSE) file for details.
-
----
-
-**Enjoy unlimited clipboard power chunk by chunk.**
+Distributed under the [MIT License](LICENSE).

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fa"><meta name="author" content="Topt Studio"><meta name="google-site-verification" content="DAKblYBgeWmj0D9unR2H22ZQZI70NELu0wzF-6R3TJQ"><meta name="description" content="Learn how to use CBI Unlimited Clipboard to open, edit, preview and copy large text files in browser-based chunks."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cbi.toptstudio.xyz/"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><title>CBI Unlimited Clipboard | User Guide</title><meta property="og:type" content="article"><meta property="og:title" content="CBI Unlimited Clipboard — User Guide"><meta property="og:description" content="Learn how to use CBI Unlimited Clipboard to open, edit, preview and copy large text files in browser-based chunks."><meta property="og:url" content="https://cbi.toptstudio.xyz/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="CBI Unlimited Clipboard — Guide and How to Use"><meta name="twitter:description" content="A guide to managing large text files in your browser with chunked clipboard copying, editing, search and replace, and HTML, SVG and Android XML previews."><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3231916773251192" crossorigin="anonymous"></script><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fa"><meta name="author" content="Topt Studio"><meta name="google-site-verification" content="DAKblYBgeWmj0D9unR2H22ZQZI70NELu0wzF-6R3TJQ"><meta name="description" content="Learn how to use CBI Unlimited Clipboard to open, edit, preview and copy large text files in browser-based chunks."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cbi.toptstudio.xyz/"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><title>CBI Unlimited Clipboard | User Guide</title><meta property="og:type" content="article"><meta property="og:title" content="CBI Unlimited Clipboard — User Guide"><meta property="og:description" content="Learn how to use CBI Unlimited Clipboard to open, edit, preview and copy large text files in browser-based chunks."><meta property="og:url" content="https://cbi.toptstudio.xyz/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="CBI Unlimited Clipboard — Guide and How to Use"><meta name="twitter:description" content="Learn how to use CBI Unlimited Clipboard to open, edit, preview and copy large text files in browser-based chunks."><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3231916773251192" crossorigin="anonymous"></script><style>
 :root{color-scheme:light;--bg:#f4f6fa;--surface:#fff;--ink:#17212b;--body:#405064;--muted:#536273;--line:#dce3ec;--accent:#4f46c8;--accent-dark:#38319b;--accent-soft:#f1f0ff;--night:#171b35;--night-2:#25234c;--radius:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:28px}
@@ -184,8 +184,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
       </div>
       <p class="hero-proof"><span class="proof-dot" aria-hidden="true"></span><span>Selected files are processed in your browser. They are not uploaded to a Topt Studio file-processing server.</span></p>
     </div>
-    <div class="hero-panel" aria-label="What the workspace helps you do">
-      <p class="panel-title">Three jobs. One focused workspace.</p>
+    <div class="hero-panel" role="group" aria-labelledby="hero-panel-title">
+      <p class="panel-title" id="hero-panel-title">Three jobs. One focused workspace.</p>
       <div class="capability">
         <span class="cap-number">01</span>
         <span><strong>Inspect files</strong><small>View, edit, search and replace text.</small></span>
@@ -209,6 +209,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
           <ul>
             <li><a href="#overview">Overview</a></li>
             <li><a href="#how-to">How to use CBI</a></li>
+            <li><a href="#extras">Paste buffer and shortcuts</a></li>
             <li><a href="#previews">Preview formats</a></li>
             <li><a href="#large-files">Large files</a></li>
             <li><a href="#troubleshooting">Troubleshooting</a></li>
@@ -258,7 +259,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
           </li>
           <li>
             <span class="step-number" aria-hidden="true">4</span>
-            <div class="step-content"><strong>Use Copy All for smaller content</strong><p><b>Copy All</b> may work when the complete text fits the browser clipboard and destination application. For very large content, use the chunk workflow.</p></div>
+            <div class="step-content"><strong>Copy the whole library when needed</strong><p><b>Copy All</b> combines every file in the library into one clipboard result, with start and end markers around each file. This can create a large clipboard payload. For a single large file, use chunked copying instead.</p></div>
           </li>
           <li>
             <span class="step-number" aria-hidden="true">5</span>
@@ -275,6 +276,26 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
         </div>
       </section>
 
+      <section class="guide-section" id="extras">
+        <h2>Useful workspace extras.</h2>
+        <h3>Paste Buffer</h3>
+        <p>Use the <b>Paste Buffer</b> panel when you already have text on the clipboard or want to paste text directly into CBI. You can then choose what to do with that content:</p>
+        <dl class="format-list">
+          <div><dt>Replace</dt><dd>Put the buffer text into the currently open file in Edit mode. The change remains unsaved until you use Save.</dd></div>
+          <div><dt>Overwrite File</dt><dd>Use the browser's available save method to write the buffer over the current file. Depending on browser support and file permissions, you may be asked to choose a destination or download a copy.</dd></div>
+          <div><dt>Create from clipboard</dt><dd>Use the clipboard-import control to create a new file from copied text. This action requires clipboard read access in the browser.</dd></div>
+        </dl>
+        <h3>Keyboard shortcuts</h3>
+        <dl class="shortcut-list">
+          <div><dt>Ctrl / Cmd + S</dt><dd>Save the current file while in Edit mode.</dd></div>
+          <div><dt>Ctrl / Cmd + F</dt><dd>Open Find and focus the search field for the current file.</dd></div>
+          <div><dt>Ctrl / Cmd + Z</dt><dd>Undo the latest editor change.</dd></div>
+          <div><dt>Ctrl / Cmd + Y or Shift + Ctrl / Cmd + Z</dt><dd>Redo an undone editor change.</dd></div>
+          <div><dt>Ctrl / Cmd + Enter</dt><dd>Replace the open file from the Paste Buffer while the buffer field is focused.</dd></div>
+          <div><dt>Escape</dt><dd>Close the library drawer or cancel an active chunk-copy operation.</dd></div>
+        </dl>
+      </section>
+
       <section class="guide-section" id="previews">
         <h2>Preview the formats CBI recognizes.</h2>
         <p class="section-intro">Preview support is designed for common web markup and selected Android XML structures. It is a browser-based aid, not a full runtime for every format.</p>
@@ -288,8 +309,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 
       <section class="guide-section" id="large-files">
         <h2>Working with very large files.</h2>
-        <p>Chunked copying reduces the amount of text handled in each clipboard operation, but it does not remove every practical limit. The browser, device memory, clipboard implementation and destination application can each impose size limits.</p>
-        <div class="chunk-sequence" aria-label="Recommended chunk copying sequence">
+        <p>CBI currently copies files in chunks of about 1 MB each. Chunking reduces the amount of text handled in a single clipboard operation, but it does not remove every practical limit. The browser, device memory, clipboard implementation and destination application can each impose size limits.</p><p>Visual preview has a current 15 MiB file-size threshold. Larger files can still be opened in text view, but they cannot be rendered in the visual preview pane.</p>
+        <div class="chunk-sequence" role="group" aria-label="Recommended chunk copying sequence">
           <div><strong>Copy one part</strong><span>Start with the current chunk and watch the progress control.</span></div>
           <div><strong>Paste it in order</strong><span>Make sure the destination has accepted the current part.</span></div>
           <div><strong>Move to the next</strong><span>Use Next and repeat without changing the chunk order.</span></div>
@@ -324,8 +345,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
         <div class="faq-list">
           <details><summary>Does CBI upload my files?</summary><p>No. Selected files are processed in your browser and are not uploaded to a Topt Studio file-processing server.</p></details>
           <details><summary>Does “unlimited” mean there are no size limits?</summary><p>No browser application can guarantee unlimited file sizes. Practical limits depend on memory, browser capabilities, clipboard limits and the receiving application.</p></details>
-          <details><summary>Can I copy a whole file at once?</summary><p>Copy All may work for smaller files. For very large content, use chunked copying and paste each part in sequence.</p></details>
-          <details><summary>Can it render every Android layout?</summary><p>No. It provides a browser-based preview for supported Android XML structures, not a complete Android runtime or emulator.</p></details>
+          <details><summary>What does Copy All copy?</summary><p>Copy All combines every file currently in the library into one clipboard result, with start and end markers around each file. Use it when the combined content fits your clipboard and destination; use chunked copy for very large individual files.</p></details>
+          <details><summary>How large is each copy chunk?</summary><p>The current chunk size is about 1 MB. Your browser, device memory, clipboard and destination application can still affect how much text you can work with comfortably.</p></details><details><summary>Can it render every Android layout?</summary><p>No. It provides a browser-based preview for supported Android XML structures, not a complete Android runtime or emulator.</p></details>
           <details><summary>Why does the browser ask for clipboard permission?</summary><p>Clipboard APIs are protected by browser security. Access may require HTTPS, a direct user click and browser permission.</p></details>
         </div>
       </section>

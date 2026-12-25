@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f6fb">
+<meta name="theme-color" content="#f6f7f4">
 <meta name="author" content="Topt Studio">
 <meta name="robots" content="index,follow">
 <meta name="description" content="Privacy information for CBI Unlimited Clipboard, including browser processing, local network activity and third-party advertising services.">
@@ -16,145 +16,135 @@
 <meta property="og:url" content="https://cbi.toptstudio.xyz/privacy.html">
 <script>
 (function(){
-  var saved = null;
-  try { saved = localStorage.getItem('cbi-guide-theme'); } catch (error) {}
-  var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (systemDark ? 'dark' : 'light');
+ var saved=null;
+ try{saved=localStorage.getItem('cbi-guide-theme')}catch(error){}
+ var systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+ document.documentElement.dataset.theme=saved==='dark'||saved==='light'?saved:(systemDark?'dark':'light');
 })();
 </script>
 <style>
+
 :root{
  color-scheme:light;
- --page:#f5f6fb;--surface:#fff;--surface-soft:#eef1f8;--surface-tint:#f0efff;
- --text:#141a2c;--body:#3f4a61;--muted:#58657c;--subtle:#6b7890;
- --line:#dce2ed;--line-strong:#c7d0df;--accent:#5148c9;--accent-hover:#3f37a8;
- --accent-soft:#ecebff;--accent-ink:#302a83;--button-text:#fff;--focus:#8a4c00;
- --shadow:0 18px 55px rgba(28,38,73,.08);--soft-shadow:0 6px 22px rgba(28,38,73,.045);
+ --page:#f6f7f4;--surface:#fff;--surface-soft:#ecefea;
+ --text:#17221f;--body:#414e49;--muted:#68756e;--line:#d9dfd9;--line-strong:#bec9c0;
+ --accent:#5148c9;--accent-hover:#4037ad;--accent-soft:#efedff;--accent-ink:#35308f;
+ --button-text:#fff;--focus:#a34f00;--display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
 }
 :root[data-theme="dark"]{
  color-scheme:dark;
- --page:#090e1b;--surface:#111a2a;--surface-soft:#1b2941;--surface-tint:#25264c;
- --text:#edf1fb;--body:#c2ccdc;--muted:#b7c3d7;--subtle:#a2b0c6;
- --line:#29364c;--line-strong:#3b4a64;--accent:#ada7ff;--accent-hover:#c2bdff;
- --accent-soft:#2b2b56;--accent-ink:#e4e1ff;--button-text:#171638;--focus:#f5bd69;
- --shadow:0 18px 60px rgba(0,0,0,.25);--soft-shadow:0 6px 22px rgba(0,0,0,.18);
+ --page:#0c1316;--surface:#121d20;--surface-soft:#1b292b;
+ --text:#edf3ed;--body:#c1ccc4;--muted:#a9b7ae;--line:#293a39;--line-strong:#405351;
+ --accent:#b7afff;--accent-hover:#cbc5ff;--accent-soft:#2b2b50;--accent-ink:#e4e1ff;
+ --button-text:#171638;--focus:#ffbf72;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:108px}
-body{
- margin:0;background:
- radial-gradient(ellipse at 88% 4%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 30rem),
- repeating-linear-gradient(90deg,transparent 0 79px,color-mix(in srgb,var(--line) 25%,transparent) 80px,color-mix(in srgb,var(--line) 25%,transparent) 81px),
- var(--page);
- color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
- letter-spacing:-.006em;transition:background-color .2s,color .2s;
-}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.006em;transition:background-color .2s,color .2s}
 a{color:var(--accent-ink);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-button{font:inherit}
 ::selection{background:var(--accent-soft);color:var(--text)}
-.wrap{width:min(100% - 40px,1160px);margin-inline:auto}
-.skip-link{position:absolute;z-index:100;top:8px;left:8px;padding:11px 15px;border-radius:10px;background:var(--text);color:var(--page);font-weight:750;transform:translateY(-160%);transition:transform .16s}
+.wrap{width:min(100% - 48px,1220px);margin-inline:auto}
+.skip-link{position:absolute;z-index:100;top:8px;left:8px;padding:11px 15px;border-radius:8px;background:var(--text);color:var(--page);font-weight:750;transform:translateY(-160%);transition:transform .16s}
 .skip-link:focus{transform:translateY(0)}
-.site-header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(16px)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:76px}
+.site-header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:var(--page)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}
 .brand{display:inline-flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;white-space:nowrap}
 .brand:hover{text-decoration:none}
-.brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:var(--text);color:var(--page)}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--text);color:var(--page)}
 .brand-mark svg{width:23px;height:23px}
 .brand-copy{display:grid;gap:3px;line-height:1.1}
-.brand-copy strong{font-size:.79rem;font-weight:850;letter-spacing:.13em}
-.brand-copy small{color:var(--muted);font-size:.64rem;font-weight:700;letter-spacing:.13em}
-.header-actions{display:flex;align-items:center;gap:9px}
-.header-link{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:8px 12px;border-radius:10px;color:var(--body);font-size:.88rem;font-weight:680;text-decoration:none}
+.brand-copy strong{font-size:.78rem;font-weight:850;letter-spacing:.13em}
+.brand-copy small{color:var(--muted);font-size:.63rem;font-weight:700;letter-spacing:.13em}
+.header-actions{display:flex;align-items:center;gap:7px}
+.header-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 11px;border-radius:7px;color:var(--body);font-size:.84rem;font-weight:650;text-decoration:none}
 .header-link:hover,.header-link[aria-current=page]{background:var(--surface-soft);color:var(--text);text-decoration:none}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);font-size:.84rem;font-weight:700;cursor:pointer}
-.theme-toggle:hover{border-color:var(--line-strong);background:var(--surface-soft)}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:41px;padding:7px 11px;border:1px solid var(--line-strong);border-radius:8px;background:transparent;color:var(--text);font-size:.82rem;font-weight:700;cursor:pointer}
+.theme-toggle:hover{border-color:var(--accent);background:var(--accent-soft)}
 .theme-toggle svg{width:17px;height:17px;flex:0 0 17px}
 .theme-toggle[hidden]{display:none}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:10px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--button-text);font-size:.88rem;font-weight:760;text-decoration:none;transition:transform .16s,background-color .16s,border-color .16s,box-shadow .16s}
-.button:hover{transform:translateY(-2px);border-color:var(--accent-hover);background:var(--accent-hover);color:var(--button-text);text-decoration:none;box-shadow:0 8px 19px rgba(81,72,201,.18)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 15px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:var(--button-text);font-size:.86rem;font-weight:760;text-decoration:none;transition:background-color .16s,border-color .16s,transform .16s}
+.button:hover{transform:translateY(-1px);border-color:var(--accent-hover);background:var(--accent-hover);color:var(--button-text);text-decoration:none}
 .button svg{width:17px;height:17px;flex:0 0 17px}
-.page-hero{position:relative;isolation:isolate;max-width:1160px;margin:38px auto 30px;padding:24px 0 32px;border-bottom:1px solid var(--line)}
-.page-hero:before{content:"";position:absolute;z-index:-1;inset:-18px -24px -8px 45%;background:radial-gradient(ellipse at 65% 45%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 68%);pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--accent-ink);font-size:.72rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
-.eyebrow:before{content:"";width:19px;height:2px;border-radius:2px;background:var(--accent)}
-.page-hero h1{max-width:15ch;margin:0 0 14px;color:var(--text);font-size:clamp(2.65rem,6vw,4.5rem);font-weight:810;line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
-.hero-lead{max-width:68ch;margin:0;color:var(--body);font-size:clamp(1.02rem,1.5vw,1.18rem);line-height:1.82}
-.hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:22px;color:var(--muted);font-size:.8rem;font-weight:650}
-.meta-item{display:inline-flex;align-items:center;gap:8px}
-.meta-item svg{width:16px;height:16px;color:var(--accent-ink)}
-.meta-dot{width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
-.policy-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px;align-items:start;margin:30px auto 64px}
-.policy-sidebar{position:sticky;top:104px}
-.toc-card{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--soft-shadow)}
-.toc-heading{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.68rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-.toc-list{display:grid;gap:3px;margin:0;padding:0;list-style:none}
-.toc-list a{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:9px;color:var(--body);font-size:.83rem;font-weight:650;text-decoration:none;transition:background-color .16s,color .16s}
-.toc-list a:hover,.toc-list a:focus-visible{background:var(--surface-soft);color:var(--text);text-decoration:none}
-.toc-number{display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:.65rem;font-weight:800}
-.policy-content{min-width:0}
-.policy-intro{display:flex;align-items:flex-start;gap:14px;margin:0 0 13px;padding:18px 20px;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));border-radius:15px;background:color-mix(in srgb,var(--accent-soft) 52%,var(--surface))}
-.intro-icon{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink)}
-.intro-icon svg{width:20px;height:20px}
-.policy-intro p{margin:0;color:var(--body);font-size:.91rem;line-height:1.7}
-.policy-section{scroll-margin-top:105px;margin:0 0 13px;padding:23px 25px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--soft-shadow)}
-.section-heading{display:flex;align-items:center;gap:12px;margin:0 0 13px}
-.section-number{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);font-size:.7rem;font-weight:850}
-.policy-section h2{margin:0;color:var(--text);font-size:1.12rem;font-weight:780;line-height:1.35;letter-spacing:-.02em}
-.policy-section p{max-width:78ch;margin:0 0 13px;color:var(--body);font-size:.93rem;line-height:1.8}
+.page-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.42fr);align-items:end;gap:30px;margin:54px auto 38px;padding:0 0 32px;border-bottom:1px solid var(--line)}
+.page-hero h1{max-width:12ch;margin:0;color:var(--text);font-family:var(--display);font-size:clamp(3.3rem,6.4vw,5.6rem);font-weight:600;line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.hero-side{max-width:270px;justify-self:end;padding-bottom:5px}
+.hero-side p{margin:0 0 12px;color:var(--body);font-size:.9rem;line-height:1.7}
+.hero-side strong{display:block;color:var(--text);font-size:.8rem;font-weight:760}
+.hero-side span{display:block;margin-top:3px;color:var(--muted);font-size:.77rem}
+.policy-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:start;margin:0 auto 78px}
+.policy-sidebar{position:sticky;top:104px;align-self:start}
+.toc-heading{margin:0 0 12px;color:var(--muted);font-size:.67rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.toc-list{display:grid;gap:1px;margin:0;padding:0;list-style:none}
+.toc-list a{display:block;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);color:var(--body);font-size:.82rem;font-weight:620;line-height:1.45;text-decoration:none}
+.toc-list a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
+.toc-list a[aria-current=location]{color:var(--accent-ink);font-weight:750}
+.policy-content{max-width:760px;min-width:0}
+.policy-intro{max-width:68ch;margin:0 0 34px;padding:0 0 25px;border-bottom:1px solid var(--line);color:var(--text);font-size:1.12rem;line-height:1.78}
+.policy-section{scroll-margin-top:108px;margin:0;padding:27px 0 29px;border-top:1px solid var(--line)}
+.policy-section:first-of-type{border-top:0}
+.policy-section h2{max-width:30ch;margin:0 0 13px;color:var(--text);font-family:var(--display);font-size:clamp(1.65rem,2.2vw,2rem);font-weight:600;line-height:1.17;letter-spacing:-.025em}
+.policy-section p{max-width:68ch;margin:0 0 14px;color:var(--body);font-size:.96rem;line-height:1.82}
 .policy-section p:last-child{margin-bottom:0}
-.policy-section a{font-weight:650}
-.policy-footer{padding:0 0 34px;color:var(--muted);font-size:.84rem}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:20px;border-top:1px solid var(--line)}
-.footer-copy{margin:0}
-.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 19px}
-.footer-links a{color:var(--body);font-weight:650;text-decoration:none}
-.footer-links a:hover{color:var(--accent-ink);text-decoration:underline}
+.policy-section a{font-weight:670}
+.policy-footer{padding:0 0 34px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:21px;border-top:1px solid var(--line)}
+.footer-copy{margin:0;color:var(--muted);font-size:.8rem}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px 20px}
+.footer-links a{color:var(--body);font-size:.83rem;font-weight:650;text-decoration:none}
+.footer-links a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-@media(max-width:850px){
- .policy-layout{grid-template-columns:1fr;gap:15px}
+@media(max-width:800px){
+ .page-hero{grid-template-columns:1fr;gap:16px;margin-top:40px}
+ .hero-side{justify-self:start;max-width:55ch}
+ .policy-layout{grid-template-columns:1fr;gap:29px}
  .policy-sidebar{position:static}
- .toc-card{padding:14px}
- .toc-heading{margin-bottom:9px;padding-bottom:9px}
- .toc-list{grid-template-columns:repeat(2,minmax(0,1fr))}
- .toc-list a{height:100%}
+ .toc-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 23px}
+ .policy-content{max-width:760px}
 }
 @media(max-width:620px){
- .wrap{width:min(100% - 32px,1160px)}
- .header-inner{min-height:68px;gap:10px}
+ .wrap{width:min(100% - 32px,1220px)}
+ .header-inner{min-height:64px;gap:10px}
  .brand{gap:8px}
- .brand-mark{width:35px;height:35px;border-radius:11px}
- .brand-copy strong{font-size:.7rem}
- .brand-copy small{font-size:.57rem}
- .header-actions{gap:5px}
- .header-link{min-height:39px;padding:7px 8px;font-size:.78rem}
- .theme-toggle{min-height:39px;padding:7px 9px}
+ .brand-mark{width:34px;height:34px;border-radius:9px}
+ .brand-copy strong{font-size:.68rem}
+ .brand-copy small{font-size:.55rem}
+ .header-actions{gap:4px}
+ .header-link{min-height:37px;padding:6px 8px;font-size:.78rem}
+ .theme-toggle{min-height:37px;padding:6px 8px}
  .theme-toggle .theme-label{display:none}
- .button{min-height:40px;padding:8px 11px;font-size:.78rem}
- .page-hero{margin-top:27px;padding:19px 0 25px}
- .page-hero h1{font-size:clamp(2.35rem,10vw,3.5rem)}
- .hero-lead{font-size:1rem}
- .policy-layout{margin-top:22px}
- .toc-list{grid-template-columns:1fr 1fr}
- .policy-intro{padding:15px}
- .policy-section{padding:19px 17px}
- .policy-section h2{font-size:1.04rem}
- .policy-section p{font-size:.9rem}
+ .button{min-height:39px;padding:7px 10px;font-size:.76rem}
+ .page-hero{margin-top:31px;padding-bottom:24px}
+ .page-hero h1{font-size:clamp(2.9rem,12vw,4rem)}
+ .hero-side p{font-size:.86rem}
+ .policy-layout{gap:22px;margin-bottom:52px}
+ .toc-list{grid-template-columns:1fr 1fr;gap:0 15px}
+ .toc-list a{font-size:.78rem;padding:8px 0}
+ .policy-intro{font-size:1.02rem;padding-bottom:20px;margin-bottom:24px}
+ .policy-section{padding:22px 0 24px}
+ .policy-section h2{font-size:1.65rem}
+ .policy-section p{font-size:.92rem;line-height:1.78}
  .footer-inner{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:390px){
- .brand-copy small{max-width:120px;overflow:hidden;text-overflow:ellipsis}
- .header-link{padding-inline:6px;font-size:.73rem}
+ .brand-copy small{max-width:116px;overflow:hidden;text-overflow:ellipsis}
+ .header-link{padding-inline:6px;font-size:.74rem}
+ .header-actions{gap:3px}
+ .header-actions .button{padding-inline:8px}
+ .page-hero h1{font-size:2.8rem}
  .toc-list{grid-template-columns:1fr}
- .page-hero h1{font-size:2.3rem}
- .policy-section{padding:17px 15px}
- .section-heading{gap:9px}
 }
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media print{
+ .site-header,.policy-sidebar,.footer-links{display:none!important}
+ body{background:#fff;color:#111}
+ .page-hero,.policy-layout{display:block;margin:0 auto;padding:18px 0}
+ .page-hero h1{font-size:32pt}
+ .policy-content{max-width:none}
+ .policy-section{break-inside:avoid}
+ a{color:inherit;text-decoration:underline}
 }
+
 </style>
 </head>
 <body>
@@ -179,78 +169,73 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 
 <main id="main-content">
  <section class="page-hero wrap" aria-labelledby="page-title">
-  <p class="eyebrow">Privacy &amp; data</p>
-  <h1 id="page-title">Privacy, clearly explained.</h1>
-  <p class="hero-lead">A straightforward overview of how CBI Unlimited Clipboard handles browser-based file processing, local storage and third-party services.</p>
-  <div class="hero-meta">
-   <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Last updated: December 25, 2026</span>
-   <span class="meta-dot" aria-hidden="true"></span>
-   <span class="meta-item">CBI Unlimited Clipboard · Topt Studio</span>
+  <h1 id="page-title">Privacy Policy</h1>
+  <div class="hero-side">
+   <p>For CBI Unlimited Clipboard</p>
+   <strong>Last updated</strong>
+   <span>December 25, 2026</span>
   </div>
  </section>
 
  <div class="policy-layout wrap">
-  <aside class="policy-sidebar" aria-label="Privacy policy navigation">
-   <nav class="toc-card" aria-label="On this page">
-    <p class="toc-heading">On this page</p>
-    <ol class="toc-list">
-     <li><a href="#information-handling"><span class="toc-number">01</span>Information handling</a></li>
-     <li><a href="#third-party"><span class="toc-number">02</span>Advertising &amp; services</a></li>
-     <li><a href="#cookies"><span class="toc-number">03</span>Cookies &amp; offline support</a></li>
-     <li><a href="#contact-data"><span class="toc-number">04</span>Information shared</a></li>
-     <li><a href="#external-sites"><span class="toc-number">05</span>External websites</a></li>
-     <li><a href="#children"><span class="toc-number">06</span>Children's privacy</a></li>
-     <li><a href="#changes"><span class="toc-number">07</span>Policy changes</a></li>
-     <li><a href="#contact"><span class="toc-number">08</span>Contact</a></li>
-    </ol>
+  <aside class="policy-sidebar">
+   <nav aria-label="Privacy policy contents">
+    <p class="toc-heading">Contents</p>
+    <ul class="toc-list">
+     <li><a href="#information-handling">How the tool handles your information</a></li>
+     <li><a href="#third-party">Google advertising and third-party services</a></li>
+     <li><a href="#cookies">Cookies, browser storage and offline support</a></li>
+     <li><a href="#contact-data">Information shared with Topt Studio</a></li>
+     <li><a href="#external-sites">External websites</a></li>
+     <li><a href="#children">Children's privacy</a></li>
+     <li><a href="#changes">Changes to this notice</a></li>
+     <li><a href="#contact">Contact</a></li>
+    </ul>
    </nav>
   </aside>
 
   <article class="policy-content" aria-label="Privacy policy">
-   <div class="policy-intro">
-    <span class="intro-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-    <p>This notice explains how the CBI Unlimited Clipboard website and browser tool handle information. The tool is operated by Topt Studio. The website does not require a user account to use the core tool.</p>
-   </div>
+   <p class="policy-intro">This notice explains how the CBI Unlimited Clipboard website and browser tool handle information. The tool is operated by Topt Studio. The website does not require a user account to use the core tool.</p>
 
    <section class="policy-section" id="information-handling">
-    <div class="section-heading"><span class="section-number">01</span><h2>How the tool handles your information</h2></div>
+    <h2>How the tool handles your information</h2>
     <p>Files selected in CBI are read and processed in the browser. The application does not upload selected file contents to a Topt Studio file-processing server. Reading text from the system clipboard is performed only when a visitor explicitly uses the clipboard action and the browser permits it. Saving files uses browser-supported file access or download behavior.</p>
     <p>Processing in your browser does not mean that the entire website is offline. Your browser still requests the website files and any third-party resources loaded by a page. Your browser, operating system, network provider or other services may process technical information as part of normal web use.</p>
    </section>
 
    <section class="policy-section" id="third-party">
-    <div class="section-heading"><span class="section-number">02</span><h2>Google advertising and third-party services</h2></div>
+    <h2>Google advertising and third-party services</h2>
     <p>The informational homepage may load Google AdSense advertising code. If advertising is enabled and ads are served, Google and its advertising partners may use cookies, device identifiers, IP addresses or similar technologies to provide, measure and protect advertising, subject to their own policies and applicable law. The application page is kept separate from the guide page and does not load the AdSense script.</p>
     <p>Learn more about <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses information from sites or apps that use its services</a> and manage ad personalization through <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center</a>.</p>
    </section>
 
    <section class="policy-section" id="cookies">
-    <div class="section-heading"><span class="section-number">03</span><h2>Cookies, browser storage and offline support</h2></div>
+    <h2>Cookies, browser storage and offline support</h2>
     <p>The site may use browser caching and service-worker storage to make the application shell available after a successful visit. This data is stored by the browser on your device. Google advertising services may use their own cookies or similar technologies when ads are served. Browser settings allow you to manage or clear locally stored site data and cookies.</p>
    </section>
 
    <section class="policy-section" id="contact-data">
-    <div class="section-heading"><span class="section-number">04</span><h2>Information shared with Topt Studio</h2></div>
+    <h2>Information shared with Topt Studio</h2>
     <p>The core tool does not ask you to create an account or submit the files you work with to a Topt Studio processing server. When you contact Topt Studio by email, the information in your message and email address will be used to respond to your request.</p>
    </section>
 
    <section class="policy-section" id="external-sites">
-    <div class="section-heading"><span class="section-number">05</span><h2>External websites</h2></div>
+    <h2>External websites</h2>
     <p>The site may link to GitHub, Google services and other external websites. Those services are operated by their respective providers and have separate privacy notices. Review those notices before using external services.</p>
    </section>
 
    <section class="policy-section" id="children">
-    <div class="section-heading"><span class="section-number">06</span><h2>Children's privacy</h2></div>
+    <h2>Children's privacy</h2>
     <p>The tool is a general-purpose utility and is not designed to collect personal information from children. Do not submit personal or sensitive information through external services or communications unless necessary.</p>
    </section>
 
    <section class="policy-section" id="changes">
-    <div class="section-heading"><span class="section-number">07</span><h2>Changes to this notice</h2></div>
+    <h2>Changes to this notice</h2>
     <p>This policy may be updated when site features, advertising arrangements or legal requirements change. The latest update date is shown at the top of this page.</p>
    </section>
 
    <section class="policy-section" id="contact">
-    <div class="section-heading"><span class="section-number">08</span><h2>Contact</h2></div>
+    <h2>Contact</h2>
     <p>For questions about this privacy notice, contact <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p>
    </section>
   </article>
@@ -270,26 +255,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 
 <script>
 (function(){
-  var button = document.getElementById('themeToggle');
-  var icon = document.getElementById('themeIcon');
-  var label = document.getElementById('themeLabel');
-  if (!button || !icon || !label) return;
-  var moon = '<path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.6 8.6 0 1 0 20.3 15.4Z"/>';
-  var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
-  function update(theme){
-    var dark = theme === 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    icon.innerHTML = dark ? sun : moon;
-    label.textContent = dark ? 'Light mode' : 'Dark mode';
-    try { localStorage.setItem('cbi-guide-theme', dark ? 'dark' : 'light'); } catch (error) {}
-  }
-  button.addEventListener('click', function(){
-    update(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-  });
-  update(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-  button.hidden = false;
+ var button=document.getElementById('themeToggle');
+ var icon=document.getElementById('themeIcon');
+ var label=document.getElementById('themeLabel');
+ if(!button||!icon||!label)return;
+ var moon='<path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.6 8.6 0 1 0 20.3 15.4Z"/>';
+ var sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+ function update(theme){
+  var dark=theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  button.setAttribute('aria-pressed',String(dark));
+  button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  icon.innerHTML=dark?sun:moon;
+  label.textContent=dark?'Light mode':'Dark mode';
+  try{localStorage.setItem('cbi-guide-theme',dark?'dark':'light')}catch(error){}
+ }
+ button.addEventListener('click',function(){
+  update(document.documentElement.dataset.theme==='dark'?'light':'dark');
+ });
+ update(document.documentElement.dataset.theme==='dark'?'dark':'light');
+ button.hidden=false;
 })();
 </script>
 </body>

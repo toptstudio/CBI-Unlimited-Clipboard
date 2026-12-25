@@ -5,6 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-github.io-brightgreen)](https://cbi.toptstudio.xyz/)
 
+[Usage guide](#how-to-use)
+
 ---
 
 ## Features

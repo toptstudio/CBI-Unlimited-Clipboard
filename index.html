@@ -278,6 +278,188 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
  html{scroll-behavior:auto}
  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* CBI guide artwork: drafting grid, paper sheet, and an ordered transfer map. */
+:root{
+ --art-bg:#e8ebf6;--art-paper:#fff;--art-paper-ink:#1a2542;--art-muted:#596680;
+ --art-line:#cbd3e5;--art-grid:rgba(74,88,139,.075);--art-accent:#5b52d6;
+ --art-accent-soft:#e8e6ff;--art-glow:rgba(135,126,237,.21);
+}
+:root[data-theme="dark"]{
+ --art-bg:#101a31;--art-paper:#1b2944;--art-paper-ink:#f1f3ff;--art-muted:#b6c1d7;
+ --art-line:#34435e;--art-grid:rgba(196,205,240,.075);--art-accent:#b1aaff;
+ --art-accent-soft:#30305a;--art-glow:rgba(131,123,240,.2);
+}
+body{
+ background:
+  radial-gradient(ellipse at 88% 8%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 29rem),
+  repeating-linear-gradient(90deg,transparent 0 79px,color-mix(in srgb,var(--line) 28%,transparent) 80px,color-mix(in srgb,var(--line) 28%,transparent) 81px),
+  var(--page);
+ background-attachment:scroll;
+ caret-color:var(--accent);
+ scrollbar-color:var(--line-strong) var(--page);
+ scrollbar-width:thin;
+}
+.page-intro{
+ position:relative;isolation:isolate;display:grid;
+ grid-template-columns:minmax(0,.94fr) minmax(400px,1.06fr);
+ gap:clamp(34px,5.2vw,68px);align-items:center;
+ max-width:1160px;margin:36px auto 48px;padding:30px 0 42px;
+ border-bottom:1px solid var(--line);
+}
+.page-intro:before{
+ content:"";position:absolute;z-index:-1;inset:-20px -26px -12px 42%;
+ background:radial-gradient(ellipse at 58% 45%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 63%);
+ pointer-events:none;
+}
+.intro-content{position:relative;z-index:2;max-width:620px}
+.page-intro h1{
+ max-width:12ch;margin:0 0 19px;color:var(--text);
+ font-size:clamp(2.55rem,5.1vw,4.3rem);font-weight:810;
+ line-height:1.025;letter-spacing:-.052em;text-wrap:balance;
+}
+.page-intro-lead{max-width:58ch;margin:0;color:var(--body);font-size:clamp(1.04rem,1.35vw,1.18rem);line-height:1.82}
+.intro-actions{display:flex;align-items:center;flex-wrap:wrap;gap:17px;margin-top:25px}
+.intro-link{display:inline-flex;align-items:center;gap:7px;min-height:48px;color:var(--accent-ink);font-size:.9rem;font-weight:730;text-decoration:none}
+.intro-link:hover{text-decoration:underline;text-underline-offset:4px}
+.intro-note{display:flex;align-items:flex-start;gap:9px;margin:19px 0 0;color:var(--muted);font-size:.8rem;line-height:1.6}
+.intro-note svg{width:17px;height:17px;flex:0 0 17px;margin-top:2px;color:var(--accent-ink)}
+.workflow-visual{
+ position:relative;isolation:isolate;min-width:0;padding:18px 19px 15px;overflow:hidden;
+ border:1px solid var(--art-line);border-radius:22px 22px 22px 7px;
+ background:
+  radial-gradient(ellipse at 83% 12%,var(--art-glow),transparent 16rem),
+  repeating-linear-gradient(0deg,transparent 0 23px,var(--art-grid) 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,var(--art-grid) 24px),
+  var(--art-bg);
+ box-shadow:0 22px 48px rgba(33,44,85,.11),0 3px 8px rgba(33,44,85,.06);
+}
+.workflow-visual:before{
+ content:"";position:absolute;z-index:-1;right:-110px;top:-178px;width:350px;height:350px;
+ border:1px solid color-mix(in srgb,var(--art-accent) 27%,transparent);border-radius:50%;
+ box-shadow:0 0 0 26px color-mix(in srgb,var(--art-accent) 7%,transparent),0 0 0 54px color-mix(in srgb,var(--art-accent) 4%,transparent);
+ pointer-events:none;
+}
+.workflow-visual:after{
+ content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:3px;
+ background:linear-gradient(180deg,transparent,var(--art-accent),transparent);opacity:.65;
+}
+.visual-topline,.visual-bottomline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.visual-topline{padding:0 0 14px;border-bottom:1px solid var(--art-line)}
+.visual-brand{display:flex;align-items:center;gap:8px;color:var(--art-paper-ink);font-size:.69rem;font-weight:850;letter-spacing:.12em}
+.visual-brand-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--art-accent);color:#fff;font-size:.7rem;font-weight:850;letter-spacing:0}
+.visual-state{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--art-line);border-radius:99px;color:var(--art-muted);font-size:.61rem;font-weight:780;letter-spacing:.055em}
+.visual-state i{width:6px;height:6px;border-radius:50%;background:#269b73;box-shadow:0 0 0 3px rgba(38,155,115,.12)}
+.visual-diagram{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.02fr);gap:8px;align-items:center;padding:25px 0 21px}
+.file-sheet{
+ position:relative;min-width:0;padding:15px 13px 12px;border:1px solid #d8deeb;border-radius:11px;
+ background:var(--art-paper);color:var(--art-paper-ink);box-shadow:0 10px 22px rgba(20,32,67,.11);transform:rotate(-2deg);
+}
+.file-sheet:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:11px 11px 0 0;background:linear-gradient(90deg,var(--art-accent),#d59b62 78%,transparent)}
+.file-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:13px}
+.file-type{padding:4px 6px;border-radius:5px;background:var(--art-accent-soft);color:var(--art-accent);font-size:.6rem;font-weight:900;letter-spacing:.1em}
+.file-size{color:#6c7892;font-size:.61rem;font-weight:750}
+.file-name{display:block;overflow:hidden;margin:0 0 12px;color:var(--art-paper-ink);font-size:clamp(.65rem,1vw,.8rem);font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.file-lines{display:grid;gap:6px}
+.file-lines span{display:block;height:4px;border-radius:8px;background:linear-gradient(90deg,#b4bed3,#e5e9f1)}
+.file-lines span:nth-child(1){width:94%}.file-lines span:nth-child(2){width:72%}.file-lines span:nth-child(3){width:86%}.file-lines span:nth-child(4){width:61%}.file-lines span:nth-child(5){width:79%}
+.file-sheet-foot{display:flex;justify-content:space-between;gap:8px;margin-top:15px;padding-top:9px;border-top:1px solid #e3e7ef;color:#72809a;font-size:.52rem;font-weight:850;letter-spacing:.09em}
+.transfer-bridge{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;color:var(--art-accent)}
+.transfer-bridge:before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--art-accent) 0 3px,transparent 3px 7px);opacity:.52}
+.transfer-bridge svg{position:relative;z-index:1;width:25px;height:25px;padding:3px;border-radius:50%;background:var(--art-bg);color:var(--art-accent)}
+.bridge-node{position:absolute;z-index:1;width:5px;height:5px;border-radius:50%;background:var(--art-accent)}
+.bridge-node:nth-child(1){left:-4px;top:calc(50% - 2px)}.bridge-node:nth-child(2){left:6px;top:calc(50% - 9px);opacity:.65}.bridge-node:nth-child(3){right:5px;top:calc(50% + 5px);opacity:.45}
+.chunk-stack{display:grid;gap:6px;min-width:0}
+.chunk-row{display:grid;grid-template-columns:24px minmax(0,1fr) 14px;gap:7px;align-items:center;min-width:0;padding:7px 8px;border:1px solid var(--art-line);border-radius:8px;background:color-mix(in srgb,var(--art-paper) 76%,transparent)}
+.chunk-index{display:grid;place-items:center;width:23px;height:23px;border-radius:6px;background:color-mix(in srgb,var(--art-accent) 10%,var(--art-paper));color:var(--art-muted);font-size:.59rem;font-weight:850}
+.chunk-copy{display:block;min-width:0}
+.chunk-copy b{display:block;overflow:hidden;color:var(--art-paper-ink);font-size:.65rem;font-weight:820;text-overflow:ellipsis;white-space:nowrap}
+.chunk-copy small{display:block;margin-top:1px;color:var(--art-muted);font-size:.57rem}
+.chunk-row>svg{width:14px;height:14px;color:#25966d}
+.chunk-row.is-done{border-color:color-mix(in srgb,#25966d 38%,var(--art-line))}
+.chunk-row.is-current{border-color:var(--art-accent);background:color-mix(in srgb,var(--art-accent-soft) 74%,var(--art-paper))}
+.chunk-row.is-current .chunk-index{background:var(--art-accent);color:#fff}
+.chunk-pulse{width:8px;height:8px;justify-self:center;border-radius:50%;background:var(--art-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--art-accent) 17%,transparent);animation:chunk-signal 2.6s ease-in-out infinite}
+.chunk-empty{width:7px;height:7px;justify-self:center;border:1px solid var(--art-line);border-radius:50%}
+.visual-progress{padding:12px 0 11px;border-top:1px solid var(--art-line)}
+.visual-progress-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:var(--art-muted);font-size:.59rem;font-weight:850;letter-spacing:.09em}
+.visual-progress-label strong{color:var(--art-paper-ink);font-size:.62rem}
+.visual-progress-track{height:5px;overflow:hidden;border-radius:99px;background:color-mix(in srgb,var(--art-line) 76%,transparent)}
+.visual-progress-track span{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--art-accent),#d69a68)}
+.visual-bottomline{padding-top:10px;border-top:1px solid var(--art-line);color:var(--art-muted);font-size:.54rem;font-weight:850;letter-spacing:.1em}
+.visual-orbit{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.orbit-one{top:29%;right:6%;width:13px;height:13px;border:1px solid var(--art-accent);opacity:.48}
+.orbit-two{right:10%;bottom:21%;width:6px;height:6px;background:var(--art-accent);opacity:.55}
+.orbit-three{top:17%;right:13%;width:35px;height:35px;background:conic-gradient(from 35deg,var(--art-accent),transparent 29%,var(--art-accent-soft) 62%,transparent 78%,var(--art-accent));opacity:.17}
+.orbit-three:after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--art-bg)}
+@keyframes chunk-signal{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.12);opacity:1}}
+@media(max-width:960px){
+ .page-intro{grid-template-columns:minmax(0,1fr) minmax(330px,.92fr);gap:28px;margin-top:30px;padding-bottom:34px}
+ .page-intro h1{max-width:13ch;font-size:clamp(2.3rem,4.8vw,3.45rem)}
+ .workflow-visual{padding:15px 14px 13px}
+ .visual-diagram{grid-template-columns:minmax(0,1fr) 25px minmax(0,1.02fr);gap:5px;padding:19px 0 17px}
+ .file-sheet{padding:12px 10px 10px}
+ .chunk-row{grid-template-columns:21px minmax(0,1fr) 12px;gap:5px;padding:6px}
+ .chunk-index{width:21px;height:21px}
+}
+@media(max-width:760px){
+ .page-intro{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:27px;padding:22px 0 30px}
+ .page-intro h1{max-width:13ch;font-size:clamp(2.4rem,8vw,3.6rem)}
+ .intro-content{max-width:680px}
+ .workflow-visual{width:100%;max-width:620px;margin-inline:auto;padding:19px 20px 15px}
+ .visual-diagram{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.02fr);gap:9px;padding:22px 0 19px}
+ .file-sheet{padding:15px 13px 12px}
+ .chunk-row{grid-template-columns:24px minmax(0,1fr) 14px;gap:7px;padding:7px 8px}
+ .chunk-index{width:23px;height:23px}
+}
+@media(max-width:620px){
+ .page-intro{margin-top:23px;padding:20px 0 25px;gap:22px}
+ .page-intro h1{max-width:13ch;font-size:clamp(2.18rem,9.4vw,3.2rem)}
+ .page-intro-lead{font-size:1rem}
+ .intro-actions{align-items:flex-start;flex-direction:column;gap:7px;margin-top:19px}
+ .intro-actions .button,.intro-link{width:100%;justify-content:center}
+ .intro-note{font-size:.79rem}
+ .workflow-visual{padding:15px 12px 12px;border-radius:17px 17px 17px 5px}
+ .visual-topline{padding-bottom:11px}
+ .visual-brand{font-size:.62rem}
+ .visual-state{font-size:.54rem;padding:4px 6px}
+ .visual-diagram{grid-template-columns:minmax(0,1fr) 25px minmax(0,1.02fr);gap:5px;padding:17px 0 14px}
+ .file-sheet{padding:11px 9px 9px}
+ .file-sheet-head{margin-bottom:9px}
+ .file-name{font-size:.62rem;margin-bottom:9px}
+ .file-sheet-foot{margin-top:11px;padding-top:7px;font-size:.46rem}
+ .chunk-row{grid-template-columns:20px minmax(0,1fr) 10px;gap:4px;padding:5px}
+ .chunk-index{width:20px;height:20px;font-size:.54rem}
+ .chunk-copy b{font-size:.57rem}
+ .chunk-copy small{font-size:.51rem}
+ .chunk-row>svg{width:12px;height:12px}
+ .chunk-pulse{width:7px;height:7px}
+ .visual-progress-label{font-size:.52rem}
+ .visual-progress-label strong{font-size:.55rem}
+ .visual-bottomline{font-size:.46rem}
+}
+@media(max-width:390px){
+ .page-intro h1{font-size:2.18rem}
+ .visual-diagram{grid-template-columns:minmax(0,.92fr) 19px minmax(0,1.08fr);gap:3px}
+ .file-sheet{padding-inline:7px}
+ .file-name{font-size:.56rem}
+ .chunk-row{grid-template-columns:18px minmax(0,1fr) 9px;gap:3px;padding:4px}
+ .chunk-index{width:18px;height:18px;font-size:.49rem}
+ .chunk-copy b{font-size:.53rem}
+ .chunk-copy small{font-size:.48rem}
+ .visual-brand{font-size:.56rem}
+ .visual-state{font-size:.49rem}
+}
+@media(max-width:360px){
+ .visual-diagram{grid-template-columns:1fr}
+ .transfer-bridge{height:20px;transform:rotate(90deg)}
+ .file-sheet{max-width:none;transform:none}
+ .chunk-stack{grid-template-columns:1fr 1fr}
+ .chunk-row:last-child{display:none}
+ .visual-bottomline span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){.chunk-pulse{animation:none}}
+
 </style>
 </head>
 <body>
@@ -313,7 +495,39 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid var(--line-strong);bor
     <a class="button" href="app.html">Open CBI Clipboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="intro-link" href="#how-to">Start with the step-by-step guide <span aria-hidden="true">→</span></a>
    </div>
-   <p class="intro-note">Selected file contents are processed in your browser, not uploaded to a Topt Studio file-processing server.</p>
+   <p class="intro-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Selected file contents are processed in your browser, not uploaded to a Topt Studio file-processing server.</span></p>
+  </div>
+
+  <div class="workflow-visual" role="img" aria-label="Illustration of a large text file being copied as five ordered chunks of about one megabyte each.">
+   <div class="visual-topline">
+    <span class="visual-brand"><span class="visual-brand-mark">C</span> CBI / TRANSFER MAP</span>
+    <span class="visual-state"><i aria-hidden="true"></i> LOCAL WORKFLOW</span>
+   </div>
+   <div class="visual-diagram">
+    <div class="file-sheet">
+     <div class="file-sheet-head"><span class="file-type">TXT</span><span class="file-size">5.0 MB</span></div>
+     <strong class="file-name">large-text-file.txt</strong>
+     <div class="file-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+     <div class="file-sheet-foot"><span>TEXT SOURCE</span><span>UTF-8</span></div>
+    </div>
+    <div class="transfer-bridge" aria-hidden="true">
+     <span class="bridge-node"></span><span class="bridge-node"></span><span class="bridge-node"></span>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+    </div>
+    <div class="chunk-stack" aria-hidden="true">
+     <div class="chunk-row is-done"><span class="chunk-index">01</span><span class="chunk-copy"><b>Copied</b><small>1.0 MB</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
+     <div class="chunk-row is-current"><span class="chunk-index">02</span><span class="chunk-copy"><b>Current part</b><small>1.0 MB</small></span><span class="chunk-pulse"></span></div>
+     <div class="chunk-row"><span class="chunk-index">03</span><span class="chunk-copy"><b>Up next</b><small>1.0 MB</small></span><span class="chunk-empty"></span></div>
+     <div class="chunk-row"><span class="chunk-index">04</span><span class="chunk-copy"><b>Waiting</b><small>1.0 MB</small></span><span class="chunk-empty"></span></div>
+     <div class="chunk-row"><span class="chunk-index">05</span><span class="chunk-copy"><b>Waiting</b><small>1.0 MB</small></span><span class="chunk-empty"></span></div>
+    </div>
+   </div>
+   <div class="visual-progress">
+    <div class="visual-progress-label"><span>TRANSFER SEQUENCE</span><strong>PART 02 OF 05</strong></div>
+    <div class="visual-progress-track" aria-hidden="true"><span></span></div>
+   </div>
+   <div class="visual-bottomline"><span>ILLUSTRATIVE WORKFLOW</span><span>PASTE EACH PART IN ORDER</span></div>
+   <span class="visual-orbit orbit-one" aria-hidden="true"></span><span class="visual-orbit orbit-two" aria-hidden="true"></span><span class="visual-orbit orbit-three" aria-hidden="true"></span>
   </div>
  </section>
 

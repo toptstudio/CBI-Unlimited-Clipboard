@@ -192,6 +192,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 
 .button-label-compact{display:none}
 @media(max-width:420px){.button-label-full{display:none}.button-label-compact{display:inline}}
+
+@media(max-width:900px){
+ .header-inner{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:0}
+ .header-actions{grid-column:2;width:auto;flex-wrap:nowrap;justify-content:flex-end}
+}
+@media(max-width:390px){
+ .toc-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ .toc-list a{overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ .header-inner{grid-template-columns:minmax(0,1fr);row-gap:7px}
+ .header-actions{grid-column:1;width:100%;justify-content:flex-end;flex-wrap:wrap}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"CBI Unlimited Clipboard","item":"https://cbi.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
 </head>

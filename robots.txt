@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://cbi.toptstudio.xyz/sitemap.xml
 Sitemap: https://cbi.toptstudio.xyz/sitemap.txt

@@ -363,6 +363,46 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .breadcrumbs a:hover{text-decoration:underline}
 .breadcrumbs [aria-current="page"]{font-weight:650;opacity:1}
 @media(max-width:600px){.breadcrumbs{font-size:.8rem;padding:10px 0 8px;margin-bottom:10px}.breadcrumbs li+li::before{margin-inline:7px}}
+
+.button-label-compact{display:none}
+@media(max-width:900px){
+ html{scroll-padding-top:124px}
+ .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:4px;padding-block:8px}
+ .brand{min-width:0}
+ .main-nav{grid-column:1/-1;display:flex;min-width:0;width:100%;gap:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding-bottom:2px}
+ .main-nav::-webkit-scrollbar{display:none}
+ .main-nav a{flex:0 0 auto;min-height:44px;padding:8px 9px;font-size:.78rem;white-space:nowrap}
+ .header-actions{justify-self:end;gap:6px}
+ .theme-toggle,.header-actions .button{min-height:44px}
+ .toc-list a{display:flex;align-items:center;min-height:44px;padding:8px 9px}
+ .footer-links a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:420px){
+ html{scroll-padding-top:124px}
+ .brand-copy{min-width:0}
+ .brand-copy small{max-width:84px}
+ .header-actions{gap:5px}
+ .theme-toggle{width:40px;padding:0}
+ .header-actions .button{gap:6px;padding-inline:8px;font-size:.76rem}
+ .button-label-full{display:none}
+ .button-label-compact{display:inline}
+}
+@media(max-width:430px){
+ .visual-diagram{grid-template-columns:1fr;gap:8px;padding:15px 0 14px}
+ .transfer-bridge{height:20px;transform:rotate(90deg)}
+ .file-sheet{max-width:none;transform:none}
+ .chunk-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .chunk-row{grid-template-columns:20px minmax(0,1fr) 10px;gap:4px;padding:6px}
+ .chunk-index{width:20px;height:20px;font-size:.56rem}
+ .chunk-copy b{font-size:.7rem}
+ .chunk-copy small{font-size:.6rem}
+ .chunk-row:last-child{display:grid;grid-column:1/-1}
+ .file-name{font-size:.68rem}
+ .visual-progress-label{font-size:.62rem}
+ .visual-progress-label strong{font-size:.64rem}
+ .visual-bottomline{font-size:.55rem}
+ .visual-bottomline span:last-child{display:none}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"CBI Unlimited Clipboard"}]}</script>
 </head>
@@ -385,7 +425,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.6 8.6 0 1 0 20.3 15.4Z"/></svg>
     <span class="theme-label" id="themeLabel">Dark mode</span>
    </button>
-   <a class="button" href="app.html">Open clipboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="button" href="app.html"><span class="button-label-full">Open clipboard</span><span class="button-label-compact">Open tool</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
  </div>
 </header>

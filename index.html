@@ -24,11 +24,18 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3231916773251192" crossorigin="anonymous"></script>
 <script>
 (function(){
-  try {
-    var saved=localStorage.getItem('cbi-guide-theme');
-    var systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme=saved==='dark'||saved==='light'?saved:(systemDark?'dark':'light');
-  } catch(error) { document.documentElement.dataset.theme='light'; }
+  var root=document.documentElement,saved=null;
+  try { saved=localStorage.getItem('cbi-theme'); } catch(error) {}
+  if(saved!=='dark'&&saved!=='light'){
+    try {
+      saved=localStorage.getItem('cbi-guide-theme');
+      if(saved==='dark'||saved==='light')localStorage.setItem('cbi-theme',saved);
+    } catch(error) {}
+  }
+  var systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=saved==='dark'||saved==='light'?saved:(systemDark?'dark':'light');
+  var themeMeta=document.querySelector('meta[name="theme-color"]');
+  if(themeMeta)themeMeta.content=root.dataset.theme==='dark'?'#0a0c11':'#f6f7f9';
 })();
 </script>
 <style>
@@ -36,7 +43,7 @@
  color-scheme:light;
  --bg:#f6f7f9;--bg-soft:#edeff3;--panel:#fff;--panel-soft:#f9fafc;--raised:#fff;--hover:#f0f2f6;
  --border:#e5e8ee;--border-strong:#d2d7e1;--track:#e7eaf1;--text:#161920;--text-soft:#454b59;--muted:#687184;
- --accent:#5b5bd6;--accent-hover:#4a4ac4;--accent-soft:rgba(91,91,214,.10);--accent-ring:rgba(91,91,214,.28);
+ --accent:#5b5bd6;--accent-hover:#4a4ac4;--accent-soft:rgba(91,91,214,.10);--accent-ring:rgba(91,91,214,.28);--button-text:#fff;
  --success:#178a5c;--success-soft:rgba(24,138,92,.12);--warning:#9a570b;--warning-soft:#fff5e8;
  --shadow-sm:0 1px 2px rgba(15,20,30,.05);--shadow-md:0 12px 32px rgba(15,20,30,.08);
  --radius-sm:.55rem;--radius-md:.8rem;--radius-lg:1.1rem;--radius-xl:1.55rem;
@@ -47,7 +54,7 @@
  color-scheme:dark;
  --bg:#0a0c11;--bg-soft:#0e1118;--panel:#151a24;--panel-soft:#1a202d;--raised:#232a3a;--hover:#1e2534;
  --border:#2b3242;--border-strong:#3d4659;--track:#242b3a;--text:#eaedf5;--text-soft:#c4cad8;--muted:#a7afc1;
- --accent:#9292ff;--accent-hover:#aaaaff;--accent-soft:rgba(130,130,246,.15);--accent-ring:rgba(130,130,246,.36);
+ --accent:#9292ff;--accent-hover:#aaaaff;--accent-soft:rgba(130,130,246,.15);--accent-ring:rgba(130,130,246,.36);--button-text:#15162a;
  --success:#53c997;--success-soft:rgba(70,192,138,.14);--warning:#ffc16b;--warning-soft:rgba(245,165,36,.12);
  --shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 14px 36px rgba(0,0,0,.32);--focus:#ffd28a;
 }
@@ -78,8 +85,8 @@ a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
 .theme-toggle:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
 .theme-toggle svg{width:17px;height:17px;flex:none}
 .theme-toggle[hidden]{display:none}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 17px;border:1px solid var(--accent);border-radius:11px;background:var(--accent);color:#fff;font-size:.88rem;font-weight:750;text-decoration:none;box-shadow:0 5px 13px var(--accent-ring);transition:background-color .16s,border-color .16s,transform .16s,box-shadow .16s}
-.button:hover{transform:translateY(-1px);border-color:var(--accent-hover);background:var(--accent-hover);color:#fff;text-decoration:none;box-shadow:0 8px 18px var(--accent-ring)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 17px;border:1px solid var(--accent);border-radius:11px;background:var(--accent);color:var(--button-text);font-size:.88rem;font-weight:750;text-decoration:none;box-shadow:0 5px 13px var(--accent-ring);transition:background-color .16s,border-color .16s,transform .16s,box-shadow .16s}
+.button:hover{transform:translateY(-1px);border-color:var(--accent-hover);background:var(--accent-hover);color:var(--button-text);text-decoration:none;box-shadow:0 8px 18px var(--accent-ring)}
 .button:active{transform:translateY(0)}
 .button svg{width:17px;height:17px;flex:none}
 .button-secondary{border-color:var(--border-strong);background:var(--panel);color:var(--text);box-shadow:none}
@@ -371,11 +378,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     </div>
     <p class="intro-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Selected file contents are processed in your browser, not uploaded to a Topt Studio file-processing server.</span></p>
    </div>
-   <div class="transfer-visual" role="img" aria-label="Illustration of a five megabyte text file divided into five ordered clipboard chunks. The diagram is illustrative, not live application status.">
+   <div class="transfer-visual" role="img" aria-label="Illustration of an approximately five megabyte text file divided into five ordered clipboard chunks. The diagram is illustrative, not live application status.">
     <div class="visual-head"><span class="visual-brand"><span class="visual-brand-mark">C</span> CBI / CHUNK MAP</span><span class="visual-tag">ILLUSTRATIVE VIEW</span></div>
     <div class="visual-diagram">
      <div class="source-file">
-      <div class="source-meta"><span class="source-type">TXT</span><span class="source-size">5.0 MB</span></div>
+      <div class="source-meta"><span class="source-type">TXT</span><span class="source-size">≈5 MB</span></div>
       <strong class="source-name">large-text-file.txt</strong>
       <div class="source-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="source-foot"><span>TEXT SOURCE</span><span>UTF-8</span></div>
@@ -421,7 +428,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="section-body"><p class="section-intro">Move from inspecting a file to changing or copying its contents without switching tools.</p>
      <div class="feature-grid">
       <div class="feature-card"><div class="feature-card-top"><span>01</span><span class="feature-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8 14h8M8 17h6"/></svg></span></div><strong>Open and organize files</strong><p>Add text files, select them from the library panel, and work with one file at a time.</p></div>
-      <div class="feature-card"><div class="feature-card-top"><span>02</span><span class="feature-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 4-4 3 3 6-7"/><path d="M14 9h3v3M4 21h16"/></svg></span></div><strong>View, edit and search</strong><p>Switch between View, Edit and Preview. Find and replace text, then use Revert or Redo to move through recent editor changes.</p></div>
+      <div class="feature-card"><div class="feature-card-top"><span>02</span><span class="feature-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 4-4 3 3 6-7"/><path d="M14 9h3v3M4 21h16"/></svg></span></div><strong>View, edit and search</strong><p>View initially loads up to 1,000 KB for quick reading; Edit loads the complete file. Find and replace text, then use Revert or Redo to move through recent editor changes.</p></div>
       <div class="feature-card"><div class="feature-card-top"><span>03</span><span class="feature-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span></div><strong>Copy in smaller pieces</strong><p>Copy one chunk, paste it into the destination, then continue with Next. The current chunk size is about 1 MB.</p></div>
       <div class="feature-card"><div class="feature-card-top"><span>04</span><span class="feature-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 19h14"/></svg></span></div><strong>Save or create from clipboard</strong><p>Save edits through the browser's available file method, or use Paste Buffer to replace content, overwrite a file or create a new file from clipboard text.</p></div>
      </div>
@@ -432,7 +439,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="section-body"><p class="section-intro">Follow the sequence below. These steps match the main controls in the CBI workspace.</p>
      <div class="step-grid">
       <div class="step-card"><span class="step-number">1</span><div><strong>Add your files</strong><p>Choose <b>Add Files</b> or drag text files into the application. Select a file from the library panel to work with it.</p></div></div>
-      <div class="step-card"><span class="step-number">2</span><div><strong>Choose the right view</strong><p>Use <b>View</b> to read, <b>Edit</b> to modify, or <b>Preview</b> to render supported HTML, SVG and Android XML. Auto Detect chooses a mode from the content; you can also select a format manually.</p></div></div>
+      <div class="step-card"><span class="step-number">2</span><div><strong>Choose the right view</strong><p><b>View</b> initially loads up to 1,000 KB. <b>Edit</b> loads the complete file into the editor and can use more device memory. <b>Preview</b> renders supported HTML, SVG and Android XML. Auto Detect selects a format from the content; you can also choose one manually.</p></div></div>
       <div class="step-card"><span class="step-number">3</span><div><strong>Copy a large file in chunks</strong><p>Select <b>Copy</b>, then follow the chunk progress control. Paste the copied part into your destination before choosing <b>Next</b> for the following chunk.</p></div></div>
       <div class="step-card"><span class="step-number">4</span><div><strong>Copy the whole library when needed</strong><p><b>Copy All</b> combines every file in the library into one clipboard result, with start and end markers around each file. For very large content, copy an individual file in chunks.</p></div></div>
       <div class="step-card"><span class="step-number">5</span><div><strong>Find and change text</strong><p>Switch to <b>Edit</b> and use Find and Replace to locate or replace text. <b>Revert</b> and <b>Redo</b> move through recent editor changes.</p></div></div>
@@ -445,7 +452,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="section-heading"><span class="section-index">04 / FORMATS</span><h2>Preview the formats CBI recognizes.</h2></div>
     <div class="section-body"><p class="section-intro">Preview support covers common web markup and selected Android XML structures. It is a browser-based approximation, not a full runtime for every format.</p>
      <div class="table-wrap"><table class="format-table"><thead><tr><th scope="col">Format</th><th scope="col">What to expect</th></tr></thead><tbody>
-      <tr><td><span class="format-label">HTML</span></td><td>HTML content can be rendered in the preview pane. Treat unfamiliar or untrusted HTML carefully, especially when script execution is enabled. Preview only content you trust.</td></tr>
+      <tr><td><span class="format-label">HTML</span></td><td>HTML is rendered in a sandboxed frame. Scripts are disabled by default; you can enable them manually, but the frame remains sandboxed. HTML may reference remote images, stylesheets or other resources that the browser requests from their hosts. Preview only content you trust.</td></tr>
       <tr><td><span class="format-label">SVG</span></td><td>SVG files can be displayed as images. The background control helps you inspect artwork against different surfaces.</td></tr>
       <tr><td><span class="format-label">Android XML</span></td><td>Supported vector drawable and layout structures receive a browser-based visual approximation. This is not a full Android emulator or a replacement for building and testing on a device.</td></tr>
       <tr><td><span class="format-label">Plain text</span></td><td>Content that does not match a supported preview type remains available in text view. Auto Detect examines the content, and the preview selector lets you choose a mode manually.</td></tr>
@@ -454,9 +461,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
    </section>
    <section class="guide-section" id="large-files">
     <div class="section-heading"><span class="section-index">05 / LARGE FILES</span><h2>Working with very large files.</h2></div>
-    <div class="section-body"><p class="section-intro">CBI currently copies content in chunks of about <b>1 MB</b>. Chunking reduces the amount of text handled in each clipboard operation, but it does not remove every practical limit. The browser, device memory, clipboard implementation and destination application can each impose limits.</p>
+    <div class="section-body"><p class="section-intro">CBI currently copies content in chunks of 1,000 KB (about 1 MB). Chunking reduces the amount of text handled in each clipboard operation, but it does not remove every practical limit. The browser, device memory, clipboard implementation and destination application can each impose limits.</p>
      <div class="chunk-flow" role="group" aria-label="Recommended chunk copying sequence"><div><strong>Copy a chunk</strong><span>Start with the current part and watch the progress control.</span></div><div><strong>Paste it in order</strong><span>Make sure the destination has accepted the current part.</span></div><div><strong>Choose Next</strong><span>Continue until the selected file is complete.</span></div></div>
-     <div class="notice"><span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><div><strong>Visual preview has a 15 MiB threshold.</strong><p>Files larger than 15 MiB can still be opened in text view, but they cannot be rendered in the visual preview pane. For smoother work, close memory-heavy tabs and split extremely large files into logical sections when possible.</p></div></div>
+     <div class="notice"><span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><div><strong>Visual preview has a 15 MiB threshold.</strong><p>Visual preview is limited to files up to 15 MiB. Larger files can still be opened in View or Edit, subject to browser and device memory. View initially reads only the first 1,000 KB; choose Edit to load the complete file. Loading and editing very large files can use substantial memory, so close memory-heavy tabs and split files into logical sections when practical.</p></div></div>
     </div>
    </section>
    <section class="guide-section" id="paste-buffer">
@@ -492,7 +499,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
    </section>
    <section class="guide-section" id="privacy">
     <div class="section-heading"><span class="section-index">08 / PRIVACY</span><h2>Your files stay in your browser workflow.</h2></div>
-    <div class="section-body"><p>CBI reads and processes selected files in your browser. The application does not upload those file contents to a Topt Studio file-processing server. Clipboard reading is initiated by your explicit action and remains subject to browser permissions and security rules.</p><div class="privacy-panel"><p><b>One useful distinction:</b> The informational homepage may load third-party services such as Google advertising code. That is separate from the local file-processing workflow in the tool. Read the <a href="privacy.html">CBI Clipboard privacy notice</a> for details about website requests, advertising and browser storage.</p></div></div>
+    <div class="section-body"><p>CBI reads and processes selected files in your browser. The application does not upload those file contents to a Topt Studio file-processing server. Clipboard reading is initiated by your explicit action and remains subject to browser permissions and security rules. Previewing HTML can still cause the browser to request resources linked by that document.</p><div class="privacy-panel"><p><b>Website and tool are different layers:</b> The informational homepage loads Google AdSense code, while the clipboard application page does not load that script. These website requests are separate from local file processing. Read the <a href="privacy.html">CBI Clipboard privacy notice</a> for details about advertising, GitHub Pages hosting and browser storage.</p></div></div>
    </section>
    <section class="guide-section" id="faq">
     <div class="section-heading"><span class="section-index">09 / FAQ</span><h2>Frequently asked questions.</h2></div>
@@ -502,6 +509,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
      <details><summary>How large is each copy chunk?</summary><p>The current chunk size is about 1 MB. Your browser, device memory, clipboard and destination application can still affect how much text you can work with comfortably.</p></details>
      <details><summary>What does Copy All copy?</summary><p>Copy All combines every file currently in the library into one clipboard result, with start and end markers around each file. Use it when the combined content fits your clipboard and destination; use chunked copy for very large individual files.</p></details>
      <details><summary>Can it render every Android layout?</summary><p>No. It provides a browser-based preview for supported Android XML structures, not a complete Android runtime or emulator.</p></details>
+     <details><summary>Can HTML preview contact external websites?</summary><p>The selected file is rendered in a sandboxed browser frame and is not uploaded to Topt Studio. However, if the HTML references remote images, stylesheets, fonts or other resources, the browser may request those resources from their external hosts. Preview only files you trust.</p></details>
      <details><summary>Why does the browser ask for clipboard permission?</summary><p>Clipboard APIs are protected by browser security. Access may require HTTPS, a direct user click and browser permission.</p></details>
     </div></div>
    </section>
@@ -520,7 +528,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
  var moon='<path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.6 8.6 0 1 0 20.3 15.4Z"/>',sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
  function applyTheme(theme){var dark=theme==='dark';root.dataset.theme=dark?'dark':'light';if(button){button.hidden=false;button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}if(icon)icon.innerHTML=dark?sun:moon;if(label)label.textContent=dark?'Light mode':'Dark mode';if(themeMeta)themeMeta.content=dark?'#0a0c11':'#f6f7f9'}
  applyTheme(root.dataset.theme||'light');
- if(button)button.addEventListener('click',function(){var next=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cbi-guide-theme',next)}catch(error){}applyTheme(next)});
+ if(button)button.addEventListener('click',function(){var next=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cbi-theme',next)}catch(error){}applyTheme(next)});
  var sections=Array.prototype.slice.call(document.querySelectorAll('.guide-section[id]')),links=Array.prototype.slice.call(document.querySelectorAll('.toc-list a[href^="#"]'));
  if('IntersectionObserver'in window&&sections.length&&links.length){var map={};links.forEach(function(link){map[link.getAttribute('href').slice(1)]=link});var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;links.forEach(function(link){link.removeAttribute('aria-current')});if(map[entry.target.id])map[entry.target.id].setAttribute('aria-current','location')})},{rootMargin:'-18% 0px -68% 0px',threshold:0});sections.forEach(function(section){observer.observe(section)})}
 })();

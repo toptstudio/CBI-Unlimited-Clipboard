@@ -229,17 +229,18 @@ kbd{display:inline-block;padding:2px 6px;border:1px solid var(--border-strong);b
 .endcap .button{flex:none;border-color:#9992ff;background:#9992ff;color:#17172e;box-shadow:none}
 .endcap .button:hover{border-color:#bbb6ff;background:#bbb6ff;color:#17172e}
 .site-footer{margin-top:0;padding:28px 0 34px;border-top:1px solid var(--border)}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.footer-brand{color:var(--text);font-size:.96rem;font-weight:800;letter-spacing:-.025em}
-.footer-copy{margin:6px 0 0;color:var(--muted);font-size:.78rem;line-height:1.65}
-.footer-meta{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
-.footer-copyright{margin:0;color:var(--muted);font-size:.78rem;font-weight:650}
-.to-top{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:var(--accent);font-size:.8rem;font-weight:700;text-decoration:none}
-.to-top svg{width:16px;height:16px;flex:none}
-.footer-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px 17px;padding-top:4px}
-.footer-links a{display:inline-flex;align-items:center;min-height:40px;color:var(--text-soft);font-size:.82rem;font-weight:650;text-decoration:none}
-.footer-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+ .footer-inner{display:flex;flex-direction:column;gap:12px}
+ .footer-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;min-width:0}
+ .footer-brand{color:var(--text);font-size:.96rem;font-weight:800;letter-spacing:-.025em}
+ .footer-copyright{flex:none;margin:0;color:var(--muted);font-size:.78rem;font-weight:650;text-align:right;white-space:nowrap}
+ .footer-copy{margin:6px 0 0;color:var(--muted);font-size:.78rem;line-height:1.65}
+ .footer-meta{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%}
+ .to-top{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:var(--accent);font-size:.8rem;font-weight:700;text-decoration:none}
+ .to-top svg{width:16px;height:16px;flex:none}
+ .footer-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px 17px;padding-top:4px}
+ .footer-links a{display:inline-flex;align-items:center;min-height:40px;color:var(--text-soft);font-size:.82rem;font-weight:650;text-decoration:none}
+ .footer-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:1040px){
  .header-inner{padding-block:9px}
  
@@ -303,9 +304,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
  .shortcut-table td:first-child{width:36%}
  .notice{padding:13px}
  .endcap{align-items:flex-start;flex-direction:column;gap:17px;margin-top:13px;padding:22px}
- .footer-inner{align-items:flex-start;flex-direction:column;gap:15px}
-  .footer-meta{align-items:flex-start;gap:5px}
- .footer-links{justify-content:flex-start;gap:4px 14px}
+ .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
+  .footer-title-row{gap:10px}
+  .footer-brand{font-size:.9rem}
+  .footer-copyright{font-size:.72rem}
+  .footer-meta{align-items:flex-start}
+  .footer-links{justify-content:flex-start;gap:4px 14px}
 }
 @media(max-width:390px){
  .brand-copy small{display:none}
@@ -470,7 +474,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
      </div>
     </div>
     <div class="visual-progress"><div class="visual-progress-label"><span>TRANSFER SEQUENCE</span><strong>PART 02 / 05</strong></div><div class="visual-progress-track" aria-hidden="true"><span></span></div></div>
-    <div class="visual-foot"><span>ONE FILE · ORDERED PARTS</span><span>PASTE EACH PART IN ORDER</span></div>
+    <div class="visual-foot"><span>ORDERED PARTS</span><span>PASTE EACH PART IN ORDER</span></div>
    </div>
   </div>
   <div class="quick-facts" aria-label="Key product details">
@@ -583,7 +587,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   </article>
  </div>
 </main>
-<footer class="site-footer"><div class="footer-inner wrap"><div class="footer-branding"><div class="footer-brand">CBI Unlimited Clipboard</div><p class="footer-copy">Browser-based file viewing, editing and chunked copying.</p></div><div class="footer-meta"><p class="footer-copyright">© 2026 Topt Studio</p><nav class="footer-links" aria-label="Footer navigation"><a href="privacy.html">Privacy</a><a href="#about">About</a></nav><a class="to-top" href="#main-content">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div></div></footer>
+<footer class="site-footer"><div class="footer-inner wrap"><div class="footer-branding"><div class="footer-title-row"><div class="footer-brand">CBI Unlimited Clipboard</div><p class="footer-copyright">© 2026 Topt Studio</p></div><p class="footer-copy">Browser-based file viewing, editing and chunked copying.</p></div><div class="footer-meta"><nav class="footer-links" aria-label="Footer navigation"><a href="privacy.html">Privacy</a><a href="#about">About</a></nav><a class="to-top" href="#main-content">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div></div></footer>
 <script>
 (function(){
  var root=document.documentElement,button=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon'),label=document.querySelector('.theme-label'),themeMeta=document.querySelector('meta[name="theme-color"]');

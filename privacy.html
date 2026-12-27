@@ -217,6 +217,72 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 }
 
 
+
+/* Navigation disclosure */
+.section-menu{z-index:70}
+.section-menu-trigger{border-radius:12px;box-shadow:var(--shadow-sm)}
+.section-menu-trigger:active{transform:scale(.97)}
+.section-menu-panel{
+ width:min(360px,calc(100vw - 32px));
+ max-height:min(72vh,560px);
+ padding:12px;
+ border-radius:16px;
+ overscroll-behavior:contain;
+ transform-origin:top right;
+ animation:cbi-menu-enter .15s ease-out;
+}
+.section-menu-group+.section-menu-group{margin-top:13px;padding-top:12px;border-top:1px solid var(--border)}
+.section-menu-heading{align-items:flex-start;margin:2px 4px 10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.section-menu-heading div{display:grid;gap:2px}
+.section-menu-heading strong{font-size:.72rem;letter-spacing:.08em}
+.section-menu-heading small{color:var(--muted);font-size:.72rem;font-weight:550}
+.section-menu-heading span{flex:none;padding:4px 7px;border-radius:7px;background:var(--bg-soft);color:var(--muted);font-size:.65rem}
+.section-menu-links{gap:4px}
+.section-menu-links a{
+ display:grid;
+ grid-template-columns:26px minmax(0,1fr);
+ gap:10px;
+ align-items:center;
+ min-height:44px;
+ padding:8px 10px;
+ border-radius:10px;
+}
+.section-menu-index{
+ display:grid;
+ place-items:center;
+ width:25px;
+ height:25px;
+ border-radius:7px;
+ background:var(--bg-soft);
+ color:var(--muted);
+ font-size:.65rem;
+ font-weight:800;
+ font-variant-numeric:tabular-nums;
+}
+.section-menu-label{min-width:0;line-height:1.35}
+.section-menu-links a[aria-current="location"] .section-menu-index,
+.section-menu-links a:hover .section-menu-index,
+.section-menu-links a:focus-visible .section-menu-index{background:var(--accent);color:var(--button-text)}
+.section-menu-trigger:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.guide-section[id],.policy-section[id]{scroll-margin-top:100px}
+@keyframes cbi-menu-enter{
+ from{opacity:0;transform:translateY(-4px) scale(.985)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:600px){
+ .section-menu-panel{
+  position:fixed;
+  top:72px;
+  right:16px;
+  width:min(360px,calc(100vw - 32px));
+  max-height:calc(100vh - 88px);
+  max-height:calc(100dvh - 88px);
+ }
+}
+@media(prefers-reduced-motion:reduce){.section-menu-panel{animation:none}}
+
+@media(max-width:600px){.header-link{display:none}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"CBI Unlimited Clipboard","item":"https://cbi.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
 </head>
@@ -225,14 +291,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 <header class="site-header"><div class="header-inner wrap">
  <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.2-8 4.1-8-4.1L12 3Z"/><path d="m4 12 8 4.2 8-4.2M4 16.8 12 21l8-4.2"/></svg></span><span class="brand-copy"><strong>TOPT STUDIO</strong><small>CBI UNLIMITED CLIPBOARD</small></span></a>
  <div class="header-actions"><a class="header-link" href="./">Guide</a><details class="section-menu" id="sectionMenu">
-     <summary class="section-menu-trigger" aria-label="Open privacy policy navigation" aria-controls="sectionMenuPanel" aria-expanded="false">
+     <summary class="section-menu-trigger" aria-label="Open site and privacy navigation" aria-controls="sectionMenuPanel" aria-expanded="false" title="Browse guide and privacy sections">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg><span class="sr-only">Open privacy policy navigation</span>
      </summary>
      <div class="section-menu-panel" id="sectionMenuPanel">
-      <div class="section-menu-heading"><strong>On this policy</strong><span>9 sections</span></div>
-      <nav class="section-menu-links" aria-label="On this policy navigation">
-       <a href="#information-handling">Files and clipboard</a><a href="#hosting">Website hosting</a><a href="#third-party">Advertising and third parties</a><a href="#cookies">Cookies and browser storage</a><a href="#contact-data">Information shared with Topt Studio</a><a href="#external-sites">External websites</a><a href="#children">Children's privacy</a><a href="#changes">Policy changes</a><a href="#contact">Contact</a>
-      </nav>
+      <div class="section-menu-group">
+       <div class="section-menu-heading"><div><strong>On this guide</strong><small>Jump to a guide section</small></div><span>10 sections</span></div>
+       <nav class="section-menu-links" aria-label="Guide section navigation"><a href="./#overview"><span class="section-menu-index" aria-hidden="true">01</span><span class="section-menu-label">Overview</span></a><a href="./#features"><span class="section-menu-index" aria-hidden="true">02</span><span class="section-menu-label">What it can do</span></a><a href="./#how-to"><span class="section-menu-index" aria-hidden="true">03</span><span class="section-menu-label">How to use CBI</span></a><a href="./#previews"><span class="section-menu-index" aria-hidden="true">04</span><span class="section-menu-label">Preview formats</span></a><a href="./#large-files"><span class="section-menu-index" aria-hidden="true">05</span><span class="section-menu-label">Large files</span></a><a href="./#paste-buffer"><span class="section-menu-index" aria-hidden="true">06</span><span class="section-menu-label">Paste Buffer</span></a><a href="./#troubleshooting"><span class="section-menu-index" aria-hidden="true">07</span><span class="section-menu-label">Troubleshooting</span></a><a href="./#privacy"><span class="section-menu-index" aria-hidden="true">08</span><span class="section-menu-label">Privacy</span></a><a href="./#faq"><span class="section-menu-index" aria-hidden="true">09</span><span class="section-menu-label">FAQs</span></a><a href="./#about"><span class="section-menu-index" aria-hidden="true">10</span><span class="section-menu-label">About</span></a></nav>
+      </div>
+      <div class="section-menu-group">
+       <div class="section-menu-heading"><div><strong>On this policy</strong><small>Privacy details</small></div><span>9 sections</span></div>
+       <nav class="section-menu-links" aria-label="Privacy policy navigation"><a href="#information-handling"><span class="section-menu-index" aria-hidden="true">01</span><span class="section-menu-label">Files and clipboard</span></a><a href="#hosting"><span class="section-menu-index" aria-hidden="true">02</span><span class="section-menu-label">Website hosting</span></a><a href="#third-party"><span class="section-menu-index" aria-hidden="true">03</span><span class="section-menu-label">Advertising and third parties</span></a><a href="#cookies"><span class="section-menu-index" aria-hidden="true">04</span><span class="section-menu-label">Cookies and browser storage</span></a><a href="#contact-data"><span class="section-menu-index" aria-hidden="true">05</span><span class="section-menu-label">Information shared with Topt Studio</span></a><a href="#external-sites"><span class="section-menu-index" aria-hidden="true">06</span><span class="section-menu-label">External websites</span></a><a href="#children"><span class="section-menu-index" aria-hidden="true">07</span><span class="section-menu-label">Children's privacy</span></a><a href="#changes"><span class="section-menu-index" aria-hidden="true">08</span><span class="section-menu-label">Policy changes</span></a><a href="#contact"><span class="section-menu-index" aria-hidden="true">09</span><span class="section-menu-label">Contact</span></a></nav>
+      </div>
      </div>
     </details><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.6 8.6 0 1 0 20.3 15.4Z"/></svg><span class="theme-label">Dark mode</span></button><a class="button" href="app.html" aria-label="Open CBI Clipboard"><span class="button-full">Open clipboard</span><span class="button-compact">Open tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></header>
@@ -268,14 +338,29 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
  applyTheme(root.dataset.theme||'light');
  if(button)button.addEventListener('click',function(){var next=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cbi-theme',next)}catch(error){}applyTheme(next)});
 
+
  var sectionMenu=document.getElementById('sectionMenu'),menuTrigger=sectionMenu?sectionMenu.querySelector('summary'):null;
  if(sectionMenu&&menuTrigger){
-  var menuLinks=Array.prototype.slice.call(sectionMenu.querySelectorAll('.section-menu-links a[href^="#"]'));
+  var menuLinks=Array.prototype.slice.call(sectionMenu.querySelectorAll('.section-menu-links a'));
   function setMenuOpen(open){sectionMenu.open=open;menuTrigger.setAttribute('aria-expanded',String(open))}
   sectionMenu.addEventListener('toggle',function(){menuTrigger.setAttribute('aria-expanded',String(sectionMenu.open))});
-  menuLinks.forEach(function(link){link.addEventListener('click',function(){var target=document.getElementById(link.getAttribute('href').slice(1));setMenuOpen(false);if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}})});
+  menuLinks.forEach(function(link){
+   link.addEventListener('click',function(){
+    var href=link.getAttribute('href')||'';
+    setMenuOpen(false);
+    if(href.charAt(0)==='#'){
+     var target=document.getElementById(href.slice(1));
+     if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}
+    }
+   });
+  });
+  sectionMenu.addEventListener('focusout',function(event){
+   if(!sectionMenu.contains(event.relatedTarget))setMenuOpen(false);
+  });
   document.addEventListener('click',function(event){if(!sectionMenu.contains(event.target))setMenuOpen(false)});
-  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&sectionMenu.open){setMenuOpen(false);menuTrigger.focus()}});
+  document.addEventListener('keydown',function(event){
+   if(event.key==='Escape'&&sectionMenu.open){event.preventDefault();setMenuOpen(false);menuTrigger.focus()}
+  });
  }
 
  var sections=Array.prototype.slice.call(document.querySelectorAll('.policy-section[id]')),links=Array.prototype.slice.call(document.querySelectorAll('.section-menu-links a[href^="#"]'));

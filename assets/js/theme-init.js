@@ -1,15 +1,1 @@
-
-(function(){
-  var root=document.documentElement,saved=null;
-  try { saved=localStorage.getItem('cbi-theme'); } catch(error) {}
-  if(saved!=='dark'&&saved!=='light'){
-    try {
-      saved=localStorage.getItem('cbi-guide-theme');
-      if(saved==='dark'||saved==='light')localStorage.setItem('cbi-theme',saved);
-    } catch(error) {}
-  }
-  var systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme=saved==='dark'||saved==='light'?saved:(systemDark?'dark':'light');
-  var themeMeta=document.querySelector('meta[name="theme-color"]');
-  if(themeMeta)themeMeta.content=root.dataset.theme==='dark'?'#0a0c11':'#f6f7f9';
-})();
+!function(){var e=document.documentElement,t=null;try{t=localStorage.getItem("cbi-theme")}catch(e){}if("dark"!==t&&"light"!==t)try{"dark"!==(t=localStorage.getItem("cbi-guide-theme"))&&"light"!==t||localStorage.setItem("cbi-theme",t)}catch(e){}var a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;e.dataset.theme="dark"===t||"light"===t?t:a?"dark":"light";var c=document.querySelector('meta[name="theme-color"]');c&&(c.content="dark"===e.dataset.theme?"#0a0c11":"#f6f7f9")}();

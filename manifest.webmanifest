@@ -2,7 +2,7 @@
   "id": "./app.html",
   "name": "CBI — Unlimited Clipboard",
   "short_name": "CBI Clipboard",
-  "description": "Work with large text files locally in your browser. Browse, edit, preview, and copy content in chunks.",
+  "description": "Read, edit and preview text files in your browser, then copy content in ordered clipboard chunks.",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
@@ -14,6 +14,18 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

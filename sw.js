@@ -1,4 +1,4 @@
-const CACHE_NAME="cbi-unlimited-clipboard-v7";
+const CACHE_NAME="cbi-unlimited-clipboard-v8";
 const NAVIGATION_TIMEOUT_MS=500;
 const APP_BASE=new URL(self.registration.scope);
 const APP_URL=new URL("app.html",APP_BASE);
@@ -10,12 +10,8 @@ const APP_SHELL=[
  new URL("assets/js/app.js?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/manifest/manifest.webmanifest?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/icons/favicon-96.png?v=20261228-assets-v1",APP_BASE).href,
- new URL("assets/icons/favicon.ico?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/icons/apple-touch-icon.png?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/icons/icon.svg?v=20261228-assets-v1",APP_BASE).href,
- new URL("assets/icons/icon-192.png?v=20261228-assets-v1",APP_BASE).href,
- new URL("assets/icons/icon-512.png?v=20261228-assets-v1",APP_BASE).href,
- new URL("assets/icons/icon-512-maskable.png?v=20261228-assets-v1",APP_BASE).href
 ];
 const CACHEABLE_URLS=new Set(APP_SHELL);
 const CACHE_IGNORED_PATHS=new Set([
@@ -24,6 +20,7 @@ const CACHE_IGNORED_PATHS=new Set([
  "README.md",
  "LICENSE",
  "robots.txt",
+ "llms.txt",
  "sitemap.txt",
  "sitemap.xml",
  "sw.js"

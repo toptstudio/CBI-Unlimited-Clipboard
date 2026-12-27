@@ -10,11 +10,11 @@
 <meta name="description" content="Open, inspect, edit and preview large text files in your browser. Copy content in smaller, ordered chunks, and learn about supported formats, browser limits and privacy.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://cbi.toptstudio.xyz/">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
-<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
-<link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="./manifest.webmanifest?v=20261227-2">
+<link rel="icon" href="/favicon-96.png?v=20261227-2" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico?v=20261227-2" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icon.svg?v=20261227-2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261227-2" sizes="180x180">
 <title>CBI Unlimited Clipboard | Work with large text files</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CBI Unlimited Clipboard">
@@ -230,9 +230,10 @@ kbd{display:inline-block;padding:2px 6px;border:1px solid var(--border-strong);b
 .endcap .button:hover{border-color:#bbb6ff;background:#bbb6ff;color:#17172e}
 .site-footer{margin-top:0;padding:28px 0 34px;border-top:1px solid var(--border)}
  .footer-inner{display:flex;flex-direction:column;gap:12px}
- .footer-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;min-width:0}
+ .footer-branding{width:100%;min-width:0}
+ .footer-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:16px;width:100%;min-width:0}
  .footer-brand{color:var(--text);font-size:.96rem;font-weight:800;letter-spacing:-.025em}
- .footer-copyright{flex:none;margin:0;color:var(--muted);font-size:.78rem;font-weight:650;text-align:right;white-space:nowrap}
+ .footer-copyright{justify-self:end;margin:0;color:var(--muted);font-size:.78rem;font-weight:650;text-align:right;white-space:nowrap}
  .footer-copy{margin:6px 0 0;color:var(--muted);font-size:.78rem;line-height:1.65}
  .footer-meta{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%}
  .to-top{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:var(--accent);font-size:.8rem;font-weight:700;text-decoration:none}
@@ -307,11 +308,14 @@ kbd{display:inline-block;padding:2px 6px;border:1px solid var(--border-strong);b
  .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
   .footer-title-row{gap:10px}
   .footer-brand{font-size:.9rem}
-  .footer-copyright{font-size:.72rem}
+  .footer-copyright{font-size:.72rem;justify-self:end}
   .footer-meta{align-items:flex-start}
   .footer-links{justify-content:flex-start;gap:4px 14px}
 }
 @media(max-width:390px){
+ .footer-title-row{gap:8px}
+ .footer-brand{font-size:.82rem}
+ .footer-copyright{font-size:.68rem}
  .brand-copy small{display:none}
  .header-actions{gap:5px}
  .header-actions .button{padding-inline:8px}

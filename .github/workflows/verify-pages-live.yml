@@ -12,10 +12,7 @@ concurrency:
 
 jobs:
   verify-live-site:
-    if: >-
-      github.event.deployment_status.state == 'success' &&
-      (github.event.deployment.environment == 'github-pages' ||
-      startsWith(github.event.deployment_status.environment_url, 'https://cbi.toptstudio.xyz'))
+    if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

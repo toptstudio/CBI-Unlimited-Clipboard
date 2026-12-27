@@ -56,6 +56,37 @@ jobs:
               ("privacy.html", "privacy.html"),
           ]
 
+          def verify_app_only_cache_policy():
+              service_worker = Path("sw.js").read_text(encoding="utf-8")
+              shell_start = service_worker.find("const APP_SHELL=[")
+              shell_end = service_worker.find("];", shell_start)
+              if shell_start < 0 or shell_end < 0:
+                  raise RuntimeError("Service worker app-shell cache declaration was not found.")
+
+              shell = service_worker[shell_start:shell_end]
+              if "APP_URL.href" not in shell or "APP_BASE.href" in shell:
+                  raise RuntimeError("App shell must cache app.html without caching the site root.")
+              if "index.html" in shell or "privacy.html" in shell:
+                  raise RuntimeError("Homepage and privacy HTML must not be included in the app cache.")
+
+              if "function isAppNavigation(url){" not in service_worker:
+                  raise RuntimeError("The app navigation guard was not found.")
+              if "return url.pathname===APP_URL.pathname;" not in service_worker:
+                  raise RuntimeError("Only app.html may qualify as an offline app navigation.")
+
+              fetch_start = service_worker.find('self.addEventListener("fetch"')
+              fetch_handler = service_worker[fetch_start:] if fetch_start >= 0 else ""
+              guard = fetch_handler.find("if(!isAppNavigation(url))return;")
+              response = fetch_handler.find("event.respondWith", guard)
+              if guard < 0 or response < 0:
+                  raise RuntimeError("Non-app navigations must bypass the service worker cache.")
+              if "cache.match(APP_BASE.href)" in fetch_handler or "cache.match(new URL(\"index.html\"" in fetch_handler:
+                  raise RuntimeError("Offline navigation fallback must not serve the homepage.")
+
+              print("OK service worker: app.html is the only cached HTML page; homepage and privacy remain network-only.")
+
+          verify_app_only_cache_policy()
+
           def request_bytes(url, *, cache_bust=None):
               parts = urlsplit(url)
               query = list(parse_qsl(parts.query, keep_blank_values=True))

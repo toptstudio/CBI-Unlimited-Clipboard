@@ -106,6 +106,7 @@ CBI-Unlimited-Clipboard/
 ├── .gitignore           # Local development exclusions
 ├── assets/
 │   ├── css/
+│   │   ├── shared.css
 │   │   ├── site.css
 │   │   ├── app.css
 │   │   └── privacy.css
@@ -119,9 +120,8 @@ CBI-Unlimited-Clipboard/
 │   │   └── icon-512-maskable.png
 │   ├── js/
 │   │   ├── theme-init.js
-│   │   ├── index.js
+│   │   ├── page-ui.js
 │   │   ├── app.js
-│   │   ├── privacy.js
 │   │   └── external-link-confirm.js
 │   └── manifest/
 │       └── manifest.webmanifest
@@ -137,6 +137,12 @@ CBI-Unlimited-Clipboard/
 ├── LICENSE              # MIT License
 └── README.md            # This file
 ```
+
+---
+
+## Offline caching
+
+The service worker stores only `app.html` as an HTML page, together with the CSS, JavaScript, manifest and icons required by the clipboard app. The homepage and privacy page remain network-only and are not saved for offline browsing.
 
 ---
 

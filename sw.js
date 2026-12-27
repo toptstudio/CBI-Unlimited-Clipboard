@@ -1,16 +1,13 @@
-const CACHE_NAME="cbi-unlimited-clipboard-v5",NAVIGATION_TIMEOUT_MS=500,APP_BASE=new URL(self.registration.scope),APP_SHELL=[
- APP_BASE.href,
- new URL("index.html",APP_BASE).href,
- new URL("app.html",APP_BASE).href,
- new URL("privacy.html",APP_BASE).href,
- new URL("assets/css/site.css?v=20261228-assets-v1",APP_BASE).href,
+const CACHE_NAME="cbi-unlimited-clipboard-v6";
+const NAVIGATION_TIMEOUT_MS=500;
+const APP_BASE=new URL(self.registration.scope);
+const APP_URL=new URL("app.html",APP_BASE);
+const APP_SHELL=[
+ APP_URL.href,
  new URL("assets/css/app.css?v=20261228-assets-v1",APP_BASE).href,
- new URL("assets/css/privacy.css?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/js/theme-init.js?v=20261228-assets-v1",APP_BASE).href,
- new URL("assets/js/index.js?v=20261228-assets-v1",APP_BASE).href,
- new URL("assets/js/privacy.js?v=20261228-assets-v1",APP_BASE).href,
- new URL("assets/js/app.js?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/js/external-link-confirm.js?v=20261228-assets-v1",APP_BASE).href,
+ new URL("assets/js/app.js?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/manifest/manifest.webmanifest?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/icons/favicon-96.png?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/icons/favicon.ico?v=20261228-assets-v1",APP_BASE).href,
@@ -19,7 +16,110 @@ const CACHE_NAME="cbi-unlimited-clipboard-v5",NAVIGATION_TIMEOUT_MS=500,APP_BASE
  new URL("assets/icons/icon-192.png?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/icons/icon-512.png?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/icons/icon-512-maskable.png?v=20261228-assets-v1",APP_BASE).href
-],CACHEABLE_URLS=new Set(APP_SHELL),CACHE_IGNORED_PATHS=new Set(["README.md","LICENSE","robots.txt","sitemap.txt","sitemap.xml","sw.js"]);
-function isIgnoredResource(t){const e=APP_BASE.pathname,a=t.pathname.startsWith(e)?t.pathname.slice(e.length):t.pathname;return CACHE_IGNORED_PATHS.has(a)}
-function isAppNavigation(t){return t.pathname===APP_BASE.pathname||t.href===new URL("index.html",APP_BASE).href||t.href===new URL("app.html",APP_BASE).href||t.href===new URL("privacy.html",APP_BASE).href}
-async function fetchWithTimeout(t,e){const a=new AbortController,n=setTimeout(()=>a.abort(),e);try{return await fetch(t,{signal:a.signal})}finally{clearTimeout(n)}}async function fetchWithoutCaching(t){try{return await fetch(t)}catch{return new Response("",{status:504,statusText:"Offline"})}}self.addEventListener("install",t=>{t.waitUntil((async()=>{const t=await caches.open(CACHE_NAME);await t.addAll(APP_SHELL),await self.skipWaiting()})())}),self.addEventListener("activate",t=>{t.waitUntil((async()=>{const t=await caches.keys();await Promise.all(t.filter(t=>t.startsWith("cbi-unlimited-clipboard-")&&t!==CACHE_NAME).map(t=>caches.delete(t))),await self.clients.claim()})())}),self.addEventListener("fetch",t=>{const e=t.request;if("GET"!==e.method)return;const a=new URL(e.url);a.origin===self.location.origin&&t.respondWith((async()=>{const t=await caches.open(CACHE_NAME);if("navigate"===e.mode)try{const n=await fetchWithTimeout(e,500);return n&&n.ok&&isAppNavigation(a)&&!isIgnoredResource(a)&&await t.put(e,n.clone()),n}catch{return await t.match(e)||await t.match(APP_BASE.href)||await t.match(new URL("index.html",APP_BASE).href)}if(isIgnoredResource(a)||!CACHEABLE_URLS.has(a.href))return fetchWithoutCaching(e);const n=await t.match(e);if(n)return n;try{const a=await fetch(e);return a&&a.ok&&await t.put(e,a.clone()),a}catch{return new Response("",{status:504,statusText:"Offline"})}})())});
+];
+const CACHEABLE_URLS=new Set(APP_SHELL);
+const CACHE_IGNORED_PATHS=new Set([
+ "index.html",
+ "privacy.html",
+ "README.md",
+ "LICENSE",
+ "robots.txt",
+ "sitemap.txt",
+ "sitemap.xml",
+ "sw.js"
+]);
+
+function isIgnoredResource(url){
+ const relativePath=url.pathname.startsWith(APP_BASE.pathname)
+  ? url.pathname.slice(APP_BASE.pathname.length)
+  : url.pathname;
+ return CACHE_IGNORED_PATHS.has(relativePath);
+}
+
+function isAppNavigation(url){
+ return url.pathname===APP_URL.pathname;
+}
+
+async function fetchWithTimeout(request,timeoutMs){
+ const controller=new AbortController();
+ const timeoutId=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  return await fetch(request,{signal:controller.signal});
+ }finally{
+  clearTimeout(timeoutId);
+ }
+}
+
+async function fetchWithoutCaching(request){
+ try{
+  return await fetch(request);
+ }catch{
+  return new Response("",{status:504,statusText:"Offline"});
+ }
+}
+
+self.addEventListener("install",event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE_NAME);
+  await cache.addAll(APP_SHELL);
+  await self.skipWaiting();
+ })());
+});
+
+self.addEventListener("activate",event=>{
+ event.waitUntil((async()=>{
+  const cacheNames=await caches.keys();
+  await Promise.all(
+   cacheNames
+    .filter(name=>name.startsWith("cbi-unlimited-clipboard-")&&name!==CACHE_NAME)
+    .map(name=>caches.delete(name))
+  );
+  await self.clients.claim();
+ })());
+});
+
+self.addEventListener("fetch",event=>{
+ const request=event.request;
+ if(request.method!=="GET")return;
+
+ const url=new URL(request.url);
+ if(url.origin!==self.location.origin)return;
+
+ if(request.mode==="navigate"){
+  if(!isAppNavigation(url))return;
+
+  event.respondWith((async()=>{
+   const cache=await caches.open(CACHE_NAME);
+   try{
+    const response=await fetchWithTimeout(request,NAVIGATION_TIMEOUT_MS);
+    if(response&&response.ok)await cache.put(APP_URL.href,response.clone());
+    return response;
+   }catch{
+    return await cache.match(APP_URL.href)||new Response(
+     "CBI is unavailable offline. Open the app while online to save it for offline use.",
+     {status:503,statusText:"Offline",headers:{"Content-Type":"text/plain; charset=utf-8"}}
+    );
+   }
+  })());
+  return;
+ }
+
+ if(isIgnoredResource(url)||!CACHEABLE_URLS.has(url.href)){
+  event.respondWith(fetchWithoutCaching(request));
+  return;
+ }
+
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE_NAME);
+  const cached=await cache.match(url.href);
+  if(cached)return cached;
+
+  try{
+   const response=await fetch(request);
+   if(response&&response.ok)await cache.put(url.href,response.clone());
+   return response;
+  }catch{
+   return new Response("",{status:504,statusText:"Offline"});
+  }
+ })());
+});

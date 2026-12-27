@@ -31,6 +31,6 @@
   });
  }
 
- var sections=Array.prototype.slice.call(document.querySelectorAll('.guide-section[id]')),links=Array.prototype.slice.call(document.querySelectorAll('.section-menu-links a[href^="#"]'));
+ var sections=Array.prototype.slice.call(document.querySelectorAll('.guide-section[id],.policy-section[id]')),links=Array.prototype.slice.call(document.querySelectorAll('.section-menu-links a[href^="#"]'));
  if('IntersectionObserver'in window&&sections.length&&links.length){var map={};links.forEach(function(link){map[link.getAttribute('href').slice(1)]=link});var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;links.forEach(function(link){link.removeAttribute('aria-current')});if(map[entry.target.id])map[entry.target.id].setAttribute('aria-current','location')})},{rootMargin:'-18% 0px -68% 0px',threshold:0});sections.forEach(function(section){observer.observe(section)})}
 })();

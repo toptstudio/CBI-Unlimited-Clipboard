@@ -112,7 +112,7 @@ a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
 .button-secondary:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--text);box-shadow:none}
 .button-compact{display:none}
 .page-intro{margin:34px auto 52px}
-.hero-shell{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(22px,3.5vw,48px);align-items:center;overflow:hidden;padding:clamp(26px,4.2vw,54px);border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--panel);box-shadow:var(--shadow-md)}
+.hero-shell{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(22px,3.5vw,48px);align-items:center;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .intro-content{min-width:0;max-width:610px}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 17px;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .eyebrow:before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
@@ -268,7 +268,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
  .header-actions .button{min-height:44px;padding:9px 11px;font-size:.78rem}
  .button-full{display:none}.button-compact{display:inline}
  .page-intro{margin:18px auto 36px}
- .hero-shell{padding:22px;border-radius:17px}
+ .hero-shell{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
  .page-intro h1{max-width:14ch;font-size:clamp(2.5rem,10vw,3.6rem)}
  .page-intro-lead{font-size:.96rem}
  .intro-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:20px}
@@ -334,7 +334,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{
  body{background:#fff;color:#111}
- .hero-shell,.quick-facts,.page-grid{display:block;margin:0 auto;padding:16px 0;border:0;box-shadow:none}
+ .hero-shell,.quick-facts,.page-grid{display:block;margin:0 auto;padding:0;border:0;box-shadow:none}
  .transfer-visual{display:none}
  .guide-section{display:block;break-inside:avoid;padding:18px 0}
  .section-heading{margin-bottom:8px}

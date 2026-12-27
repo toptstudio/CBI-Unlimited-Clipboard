@@ -244,9 +244,9 @@ jobs:
                   expected_bytes = local_path.read_bytes()
                   if body != expected_bytes:
                       raise RuntimeError(f"Icon is stale or differs from the deployed asset: {path}.")
-                  if path.endswith(".png") and not body.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+                  if path.endswith(".png") and not body.startswith(b"\x89PNG\r\n\x1a\n"):
                       raise RuntimeError(f"Invalid PNG signature: {path}.")
-                  if path.endswith(".ico") and not body.startswith(b"\\x00\\x00\\x01\\x00"):
+                  if path.endswith(".ico") and not body.startswith(b"\x00\x00\x01\x00"):
                       raise RuntimeError(f"Invalid ICO signature: {path}.")
                   print(f"OK asset {path}: HTTP 200; deployed bytes match.")
 

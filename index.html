@@ -45,7 +45,7 @@
 :root{
  color-scheme:light;
  --bg:#f6f7f9;--bg-soft:#edeff3;--panel:#fff;--panel-soft:#f9fafc;--raised:#fff;--hover:#f0f2f6;
- --border:#e5e8ee;--border-strong:#d2d7e1;--track:#e7eaf1;--text:#161920;--text-soft:#454b59;--muted:#687184;
+ --border:#e5e8ee;--border-strong:#d2d7e1;--track:#e7eaf1;--text:#161920;--text-soft:#454b59;--muted:#687184;--footer-muted:#5b6578;
  --accent:#5b5bd6;--accent-hover:#4a4ac4;--accent-soft:rgba(91,91,214,.10);--accent-ring:rgba(91,91,214,.28);--button-text:#fff;
  --success:#178a5c;--success-soft:rgba(24,138,92,.12);--warning:#9a570b;--warning-soft:#fff5e8;
  --shadow-sm:0 1px 2px rgba(15,20,30,.05);--shadow-md:0 12px 32px rgba(15,20,30,.08);
@@ -73,7 +73,7 @@
 :root[data-theme="dark"]{
  color-scheme:dark;
  --bg:#0a0c11;--bg-soft:#0e1118;--panel:#151a24;--panel-soft:#1a202d;--raised:#232a3a;--hover:#1e2534;
- --border:#2b3242;--border-strong:#3d4659;--track:#242b3a;--text:#eaedf5;--text-soft:#c4cad8;--muted:#a7afc1;
+ --border:#2b3242;--border-strong:#3d4659;--track:#242b3a;--text:#eaedf5;--text-soft:#c4cad8;--muted:#a7afc1;--footer-muted:#a7afc1;
  --accent:#9292ff;--accent-hover:#aaaaff;--accent-soft:rgba(130,130,246,.15);--accent-ring:rgba(130,130,246,.36);--button-text:#15162a;
  --success:#53c997;--success-soft:rgba(70,192,138,.14);--warning:#ffc16b;--warning-soft:rgba(245,165,36,.12);
  --shadow-sm:0 1px 2px rgba(0,0,0,.35);--shadow-md:0 14px 36px rgba(0,0,0,.32);--focus:#ffd28a;
@@ -269,8 +269,8 @@ kbd{display:inline-block;padding:2px 6px;border:1px solid var(--border-strong);b
  .footer-branding{width:100%;min-width:0}
  .footer-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:16px;width:100%;min-width:0}
  .footer-brand{color:var(--text);font-size:.96rem;font-weight:800;letter-spacing:-.025em}
- .footer-copyright{justify-self:end;margin:0;color:var(--muted);font-size:.78rem;font-weight:650;text-align:right;white-space:nowrap}
- .footer-copy{margin:6px 0 0;color:var(--muted);font-size:.78rem;line-height:1.65}
+ .footer-copyright{justify-self:end;margin:0;color:var(--footer-muted);font-size:.78rem;font-weight:650;text-align:right;white-space:nowrap}
+ .footer-copy{margin:6px 0 0;color:var(--footer-muted);font-size:.78rem;line-height:1.65}
  .footer-meta{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%}
  .to-top{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:var(--accent);font-size:.8rem;font-weight:700;text-decoration:none}
  .to-top svg{width:16px;height:16px;flex:none}

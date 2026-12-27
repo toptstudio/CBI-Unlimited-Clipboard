@@ -1,10 +1,10 @@
-const CACHE_NAME="cbi-unlimited-clipboard-v6";
+const CACHE_NAME="cbi-unlimited-clipboard-v7";
 const NAVIGATION_TIMEOUT_MS=500;
 const APP_BASE=new URL(self.registration.scope);
 const APP_URL=new URL("app.html",APP_BASE);
 const APP_SHELL=[
  APP_URL.href,
- new URL("assets/css/app.css?v=20261228-assets-v1",APP_BASE).href,
+ new URL("assets/css/app.css?v=20261227-guide-icon-v1",APP_BASE).href,
  new URL("assets/js/theme-init.js?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/js/external-link-confirm.js?v=20261228-assets-v1",APP_BASE).href,
  new URL("assets/js/app.js?v=20261228-assets-v1",APP_BASE).href,

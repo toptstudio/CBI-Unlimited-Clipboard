@@ -71,6 +71,8 @@ a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
 .brand-copy{display:grid;gap:2px;line-height:1.1}
 .brand-copy strong{font-size:.78rem;font-weight:850;letter-spacing:.12em}
 .brand-copy small{color:var(--muted);font-size:.61rem;font-weight:700;letter-spacing:.1em}
+.header-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 11px;border-radius:9px;color:var(--text-soft);font-size:.82rem;font-weight:650;text-decoration:none;white-space:nowrap}
+.header-link:hover{background:var(--hover);color:var(--text);text-decoration:none}
 .header-actions{display:flex;align-items:center;gap:8px}
 
 .section-menu{position:relative;flex:none}
@@ -89,15 +91,16 @@ a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
 .section-menu-links a[aria-current="location"]{font-weight:780}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-.header-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:9px;color:var(--text-soft);font-size:.83rem;font-weight:650;text-decoration:none}
-.header-link:hover{background:var(--hover);color:var(--text);text-decoration:none}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:10px;background:var(--panel);color:var(--text-soft);font-size:.8rem;font-weight:650;cursor:pointer}
 .theme-toggle:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
 .theme-toggle svg{width:17px;height:17px;flex:none}
 .theme-toggle[hidden]{display:none}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 17px;border:1px solid var(--accent);border-radius:11px;background:var(--accent);color:var(--button-text);font-size:.88rem;font-weight:750;text-decoration:none;box-shadow:0 5px 13px var(--accent-ring);transition:background-color .16s,border-color .16s,transform .16s}
-.button:hover{transform:translateY(-1px);border-color:var(--accent-hover);background:var(--accent-hover);color:var(--button-text);text-decoration:none}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 17px;border:1px solid var(--accent);border-radius:11px;background:var(--accent);color:var(--button-text);font-size:.88rem;font-weight:750;text-decoration:none;box-shadow:0 5px 13px var(--accent-ring);transition:background-color .16s,border-color .16s,transform .16s,box-shadow .16s}
+.button:hover{transform:translateY(-1px);border-color:var(--accent-hover);background:var(--accent-hover);color:var(--button-text);text-decoration:none;box-shadow:0 8px 18px var(--accent-ring)}
+.button:active{transform:translateY(0)}
 .button svg{width:17px;height:17px;flex:none}
+.button-secondary{border-color:var(--border-strong);background:var(--panel);color:var(--text);box-shadow:none}
+.button-secondary:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--text);box-shadow:none}
 .button-compact{display:none}
 .page-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:26px;margin:43px auto 24px;padding:0 0 25px;border-bottom:1px solid var(--border)}
 .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 13px;color:var(--accent);font-size:.69rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
@@ -152,7 +155,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
  .policy-section{grid-template-columns:minmax(0,.55fr) minmax(0,1.5fr);gap:20px}
 }
 @media(max-width:760px){
- .header-inner{min-height:66px}
  .page-hero{grid-template-columns:1fr;gap:16px;margin-top:31px}
  .updated{justify-self:start;min-width:0;padding:10px 13px}
  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -161,17 +163,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 }
 @media(max-width:600px){
  .wrap{width:calc(100% - 32px)}
- .header-inner{min-height:64px;gap:8px;padding-block:7px}
- .brand{gap:8px;flex:none}
- .brand-mark{width:34px;height:34px;border-radius:10px}
- .brand-copy strong{font-size:.68rem}
- .brand-copy small{max-width:108px;font-size:.51rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .header-actions{gap:5px;flex:none}
- .theme-toggle{width:42px;min-width:42px;padding:0}
- .theme-toggle .theme-label{display:none}
- .header-link{min-height:44px;padding:8px 7px;font-size:.76rem}
- .header-actions .button{min-height:44px;padding:8px 9px;font-size:.76rem}
- .button-full{display:none}.button-compact{display:inline}
  .page-hero{margin-top:24px;padding-bottom:19px}
  .page-hero h1{font-size:clamp(2.45rem,10vw,3.3rem)}
  .page-hero-lead{font-size:.92rem}
@@ -192,8 +183,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 }
 @media(max-width:390px){
  .brand-copy small{display:none}
- .header-link{padding-inline:6px}
- .header-actions .button{padding-inline:7px}
  .summary-grid{grid-template-columns:1fr;gap:12px}
  .summary-item,.summary-item:nth-child(3){padding:0 0 11px;border:0;border-bottom:1px solid var(--border)}
  .summary-item:last-child{padding-bottom:0;border-bottom:0}
@@ -205,6 +194,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
  .header-actions .button{width:44px;min-width:44px;padding:0}
  .header-actions .button-compact{display:none}
 }
+@media(max-width:680px){
+  .header-inner{min-height:62px}
+  .brand{gap:8px}
+  .brand-mark{width:34px;height:34px;border-radius:10px}
+  .brand-copy strong{font-size:.69rem}
+  .brand-copy small{font-size:.54rem}
+  .theme-toggle{width:42px;padding:0}
+  .theme-toggle .theme-label{display:none}
+  .header-actions .button{min-height:44px;padding:9px 11px;font-size:.78rem}
+  .button-full{display:none}.button-compact{display:inline}
+ }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @media print{
  body{background:#fff;color:#111}
@@ -288,9 +288,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><div class="header-inner wrap">
- <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.2-8 4.1-8-4.1L12 3Z"/><path d="m4 12 8 4.2 8-4.2M4 16.8 12 21l8-4.2"/></svg></span><span class="brand-copy"><strong>TOPT STUDIO</strong><small>CBI UNLIMITED CLIPBOARD</small></span></a>
- <div class="header-actions"><a class="header-link" href="./">Guide</a><details class="section-menu" id="sectionMenu">
+<header class="site-header">
+ <div class="header-inner wrap">
+  <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home">
+   <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.2-8 4.1-8-4.1L12 3Z"/><path d="m4 12 8 4.2 8-4.2M4 16.8 12 21l8-4.2"/></svg></span>
+   <span class="brand-copy"><strong>TOPT STUDIO</strong><small>CBI UNLIMITED CLIPBOARD</small></span>
+  </a>
+<div class="header-actions">
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden>
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.6 8.6 0 1 0 20.3 15.4Z"/></svg><span class="theme-label">Dark mode</span>
+   </button>
+   <details class="section-menu" id="sectionMenu">
      <summary class="section-menu-trigger" aria-label="Open privacy policy navigation" aria-controls="sectionMenuPanel" aria-expanded="false" title="Browse privacy policy sections">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg><span class="sr-only">Open privacy policy navigation</span>
      </summary>
@@ -300,8 +308,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
        <nav class="section-menu-links" aria-label="Privacy policy navigation"><a href="#information-handling"><span class="section-menu-index" aria-hidden="true">01</span><span class="section-menu-label">Files and clipboard</span></a><a href="#hosting"><span class="section-menu-index" aria-hidden="true">02</span><span class="section-menu-label">Website hosting</span></a><a href="#third-party"><span class="section-menu-index" aria-hidden="true">03</span><span class="section-menu-label">Advertising and third parties</span></a><a href="#cookies"><span class="section-menu-index" aria-hidden="true">04</span><span class="section-menu-label">Cookies and browser storage</span></a><a href="#contact-data"><span class="section-menu-index" aria-hidden="true">05</span><span class="section-menu-label">Information shared with Topt Studio</span></a><a href="#external-sites"><span class="section-menu-index" aria-hidden="true">06</span><span class="section-menu-label">External websites</span></a><a href="#children"><span class="section-menu-index" aria-hidden="true">07</span><span class="section-menu-label">Children's privacy</span></a><a href="#changes"><span class="section-menu-index" aria-hidden="true">08</span><span class="section-menu-label">Policy changes</span></a><a href="#contact"><span class="section-menu-index" aria-hidden="true">09</span><span class="section-menu-label">Contact</span></a></nav>
       </div>
      </div>
-    </details><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.6 8.6 0 1 0 20.3 15.4Z"/></svg><span class="theme-label">Dark mode</span></button><a class="button" href="app.html" aria-label="Open CBI Clipboard"><span class="button-full">Open clipboard</span><span class="button-compact">Open tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-</div></header>
+    </details>
+<a class="button" href="app.html" aria-label="Open CBI Clipboard"><span class="button-full">Open clipboard</span><span class="button-compact">Open tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+ </div>
+</header>
 <main id="main-content">
  <section class="page-hero wrap" aria-labelledby="page-title"><div><p class="eyebrow">CBI UNLIMITED CLIPBOARD / POLICY</p><h1 id="page-title">Privacy Policy</h1><p class="page-hero-lead">Learn how CBI handles files and clipboard actions in your browser, along with browser storage, hosting logs and third-party services.</p></div><div class="updated"><span>Last updated</span><strong>December 27, 2026</strong></div></section>
  <section class="summary-panel wrap" aria-labelledby="summary-title"><div class="summary-head"><span class="summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><h2 id="summary-title">The essentials, at a glance</h2></div><div class="summary-grid">

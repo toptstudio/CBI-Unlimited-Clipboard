@@ -158,7 +158,7 @@ a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
 .intro-note svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--success)}
 .transfer-visual{position:relative;isolation:isolate;min-width:0;overflow:hidden;padding:20px;border:1px solid var(--visual-border);border-radius:18px;background:var(--visual-background);color:var(--visual-text)}
 .transfer-visual:before{content:"";position:absolute;z-index:-1;right:-190px;bottom:-215px;width:260px;height:260px;border:1px solid var(--visual-glow-border);border-radius:50%;box-shadow:0 0 0 20px var(--visual-glow-ring),0 0 0 40px var(--visual-glow-ring-outer)}
-.visual-head,.visual-foot{padding-top:10px;border-top:1px solid var(--visual-divider);color:var(--visual-foot-text);font-size:.54rem;font-weight:800;letter-spacing:.08em}
+.visual-head,.visual-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .visual-head{padding-bottom:14px;border-bottom:1px solid var(--visual-divider)}
 .visual-brand{display:flex;align-items:center;gap:8px;color:var(--visual-brand-text);font-size:.7rem;font-weight:800;letter-spacing:.1em}
 .visual-brand-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#8b83ff;color:#17172b;font-size:.72rem;font-weight:900}
@@ -194,7 +194,7 @@ a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
 .visual-progress-label strong{color:var(--visual-progress-strong);font-size:.61rem}
 .visual-progress-track{height:5px;overflow:hidden;border-radius:99px;background:var(--visual-track)}
 .visual-progress-track span{display:block;width:40%;height:100%;border-radius:inherit;background:var(--visual-progress-fill)}
-.visual-foot{padding-top:10px;border-top:1px solid #354052;color:#b9c2d5;font-size:.54rem;font-weight:800;letter-spacing:.08em}
+.visual-foot{padding-top:10px;border-top:1px solid var(--visual-divider);color:var(--visual-foot-text);font-size:.54rem;font-weight:800;letter-spacing:.08em}
 .quick-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
 .fact{display:flex;align-items:center;gap:12px;min-width:0;padding:15px 18px}
 .fact+.fact{border-left:1px solid var(--border)}

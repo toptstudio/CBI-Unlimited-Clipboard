@@ -1,0 +1,56 @@
+# CBI Unlimited Clipboard
+
+> A free browser-based workspace for opening, viewing, editing, previewing, and copying large text files in ordered clipboard chunks.
+
+## Main pages
+
+- [Website and usage guide](https://cbi.toptstudio.xyz/): Overview, instructions, supported formats, file-size guidance, troubleshooting, and FAQs.
+- [Clipboard workspace](https://cbi.toptstudio.xyz/app.html): Open local files, inspect or edit their contents, preview supported formats, and copy content to the clipboard.
+- [Privacy policy](https://cbi.toptstudio.xyz/privacy.html): File handling, clipboard permissions, hosting, advertising, browser storage, and third-party requests.
+- [Plain-text sitemap](https://cbi.toptstudio.xyz/sitemap.txt)
+- [XML sitemap](https://cbi.toptstudio.xyz/sitemap.xml)
+
+## Product overview
+
+CBI Unlimited Clipboard is a browser utility for working with local text files. It is not cloud storage, a remote file manager, or an Android emulator. No account is required for its core features.
+
+- Add files with the browser file picker or drag and drop.
+- View text, or edit the complete file with find, replace, undo, and redo.
+- Copy a selected file in sequential chunks of 1,000 KiB. Paste each chunk into the destination before advancing to the next one.
+- Copy All combines the files in the library into one result with start and end markers around each file.
+- Use Paste Buffer to replace the open file's contents, overwrite a file where browser permissions allow, or create a file from clipboard text.
+- Save edits through a supported browser file handle or download a copy when offered.
+
+## Supported previews and file limits
+
+- HTML is rendered in a sandboxed frame. Scripts are disabled by default; they can be enabled manually while the frame remains sandboxed.
+- SVG files can be previewed as images.
+- Supported Android vector drawable and layout XML structures receive a browser-based visual approximation. This is not a full Android runtime.
+- Other content remains available in text view.
+- Visual preview is limited to files up to 15 MiB.
+- View initially reads up to 1,000 KB. Edit loads the complete file and can use substantially more device memory.
+- Practical file and clipboard limits depend on the browser, device memory, clipboard implementation, and destination application. “Unlimited” does not mean there is no technical size limit.
+
+## Browser processing and privacy
+
+- Selected file contents are processed in the browser and are not uploaded to a Topt Studio file-processing server.
+- Clipboard operations use browser capabilities and may require HTTPS, a direct user action, and permission. Support varies by browser.
+- HTML previews may request remote images, stylesheets, fonts, or other resources referenced by the HTML. Preview only files you trust.
+- The informational homepage loads Google AdSense code. The clipboard application page does not load that script.
+- The public site is hosted with GitHub Pages. Hosting requests and third-party resources are separate from local file processing; see the [privacy policy](https://cbi.toptstudio.xyz/privacy.html) for details.
+
+## Offline behavior
+
+The service worker caches a limited application shell for the clipboard workspace after an online visit. The homepage and privacy page are not cached as offline pages. Offline availability depends on the browser retaining the service-worker cache.
+
+## Project and implementation
+
+- [GitHub repository](https://github.com/toptstudio/CBI-Unlimited-Clipboard/tree/CBI)
+- [README and project details](https://github.com/toptstudio/CBI-Unlimited-Clipboard/blob/CBI/README.md)
+- [Application HTML](https://github.com/toptstudio/CBI-Unlimited-Clipboard/blob/CBI/app.html)
+- [Application logic](https://github.com/toptstudio/CBI-Unlimited-Clipboard/blob/CBI/assets/js/app.js)
+- [Application stylesheet](https://github.com/toptstudio/CBI-Unlimited-Clipboard/blob/CBI/assets/css/app.css)
+- [Service worker](https://github.com/toptstudio/CBI-Unlimited-Clipboard/blob/CBI/sw.js)
+- [Web app manifest](https://github.com/toptstudio/CBI-Unlimited-Clipboard/blob/CBI/assets/manifest/manifest.webmanifest)
+
+CBI is built with static HTML, CSS, and vanilla JavaScript. It does not require a framework, bundler, or runtime package dependencies.

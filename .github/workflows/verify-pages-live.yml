@@ -1,0 +1,273 @@
+name: Verify live GitHub Pages deployment
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-live-verification-${{ github.event.deployment.sha }}
+  cancel-in-progress: false
+
+jobs:
+  verify-live-site:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      (github.event.deployment.environment == 'github-pages' ||
+      startsWith(github.event.deployment_status.environment_url, 'https://cbi.toptstudio.xyz'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the deployed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          persist-credentials: false
+
+      - name: Fetch and verify the live website (up to 3 attempts)
+        env:
+          SITE_BASE: https://cbi.toptstudio.xyz
+          DEPLOY_SHA: ${{ github.event.deployment.sha }}
+          DEPLOY_BRANCH: CBI
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import sys
+          import time
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+          from urllib.request import Request, urlopen
+
+          BASE = os.environ["SITE_BASE"].rstrip("/") + "/"
+          DEPLOY_SHA = os.environ["DEPLOY_SHA"]
+          REPOSITORY = os.environ["GITHUB_REPOSITORY"]
+          BRANCH = os.environ["DEPLOY_BRANCH"]
+          TOKEN = os.environ["GITHUB_TOKEN"]
+          RUN_ID = os.environ["RUN_ID"]
+          PAGES = [
+              ("index.html", ""),
+              ("app.html", "app.html"),
+              ("privacy.html", "privacy.html"),
+          ]
+
+          def request_bytes(url, *, cache_bust=None):
+              parts = urlsplit(url)
+              query = list(parse_qsl(parts.query, keep_blank_values=True))
+              if cache_bust:
+                  query.append(("_cbi_deploy_check", cache_bust))
+              fresh_url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+              req = Request(
+                  fresh_url,
+                  headers={
+                      "Cache-Control": "no-cache, no-store, max-age=0",
+                      "Pragma": "no-cache",
+                      "Expires": "0",
+                      "User-Agent": "CBI-Pages-Deployment-Verifier",
+                  },
+              )
+              with urlopen(req, timeout=25) as response:
+                  body = response.read()
+                  return response.status, response.headers.get_content_type(), body, response.geturl()
+
+          def latest_branch_sha():
+              api_url = f"https://api.github.com/repos/{REPOSITORY}/commits/{BRANCH}"
+              req = Request(api_url, headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {TOKEN}",
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "User-Agent": "CBI-Pages-Deployment-Verifier",
+              })
+              with urlopen(req, timeout=20) as response:
+                  return json.loads(response.read().decode("utf-8"))["sha"]
+
+          latest_sha = latest_branch_sha()
+          if latest_sha != DEPLOY_SHA:
+              print(f"SKIPPED: deployment {DEPLOY_SHA[:12]} was superseded by branch {BRANCH} at {latest_sha[:12]}.")
+              print("A newer deployment will run its own live-site verification.")
+              sys.exit(0)
+
+          class PageSignature(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.title = []
+                  self.visible = []
+                  self.styles = []
+                  self.scripts = []
+                  self.metadata = []
+                  self.resources = []
+                  self.markers = []
+                  self.mode = None
+                  self.current = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "title":
+                      self.mode = "title"
+                      self.current = []
+                  elif tag == "style":
+                      self.mode = "style"
+                      self.current = []
+                  elif tag == "script":
+                      self.mode = "script"
+                      self.current = []
+
+                  relevant = {
+                      key: value for key, value in attrs.items()
+                      if key in {"id", "class", "href", "src", "rel", "role", "aria-label", "alt", "title"}
+                      or key.startswith("data-")
+                  }
+                  if relevant:
+                      self.markers.append((tag, tuple(sorted(relevant.items()))))
+
+                  if tag == "meta" and attrs.get("content") is not None:
+                      self.metadata.append((
+                          attrs.get("name", ""),
+                          attrs.get("property", ""),
+                          attrs.get("content", ""),
+                      ))
+                  if tag == "link":
+                      rel = (attrs.get("rel") or "").lower().split()
+                      href = attrs.get("href")
+                      if href and ({"icon", "manifest"} & set(rel) or "apple-touch-icon" in rel):
+                          self.resources.append(href)
+
+              def handle_data(self, data):
+                  if self.mode == "title":
+                      self.current.append(data)
+                  elif self.mode == "style":
+                      self.current.append(data)
+                  elif self.mode == "script":
+                      self.current.append(data)
+                  else:
+                      self.visible.append(data)
+
+              def handle_endtag(self, tag):
+                  expected = {"title": "title", "style": "style", "script": "script"}.get(tag)
+                  if expected and self.mode == expected:
+                      value = " ".join("".join(self.current).split())
+                      if self.mode == "title":
+                          self.title.append(value)
+                      elif self.mode == "style":
+                          self.styles.append(value)
+                      else:
+                          self.scripts.append(value)
+                      self.mode = None
+                      self.current = []
+
+              def signature(self):
+                  return {
+                      "title": self.title,
+                      "metadata": sorted(self.metadata),
+                      "resource_links": self.resources,
+                      "element_markers": self.markers,
+                      "inline_styles": self.styles,
+                      "inline_scripts": self.scripts,
+                      "visible_text": " ".join(" ".join(self.visible).split()),
+                  }
+
+          def page_signature(html):
+              parser = PageSignature()
+              parser.feed(html)
+              return parser.signature(), parser.resources
+
+          def verify_page(local_path, route, attempt):
+              expected_html = Path(local_path).read_text(encoding="utf-8")
+              expected, expected_resources = page_signature(expected_html)
+              if not expected["title"]:
+                  raise RuntimeError(f"{local_path}: source title is missing.")
+
+              live_url = urljoin(BASE, route)
+              status, content_type, live_bytes, final_url = request_bytes(
+                  live_url, cache_bust=f"{DEPLOY_SHA[:12]}-{RUN_ID}-{attempt}"
+              )
+              if status != 200:
+                  raise RuntimeError(f"{route or '/'}: HTTP {status}.")
+              if content_type != "text/html":
+                  raise RuntimeError(f"{route or '/'}: expected text/html, received {content_type}.")
+
+              actual, actual_resources = page_signature(live_bytes.decode("utf-8", errors="replace"))
+              differences = [key for key in expected if expected[key] != actual[key]]
+              if differences:
+                  raise RuntimeError(
+                      f"{route or '/'}: live page is stale or differs from deployed commit "
+                      f"(mismatched: {', '.join(differences)})."
+                  )
+              print(f"OK {route or '/'}: HTTP 200; live HTML matches deployed source ({expected['title'][0]}).")
+              return actual_resources
+
+          def verify_manifest_and_icons(resources, attempt):
+              manifest_urls = [urljoin(BASE, item) for item in resources if "manifest" in item.lower()]
+              if not manifest_urls:
+                  raise RuntimeError("No web app manifest link was found in the deployed pages.")
+
+              local_manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
+              checked = set()
+              for url in manifest_urls:
+                  if url in checked:
+                      continue
+                  checked.add(url)
+                  status, content_type, body, _ = request_bytes(
+                      url, cache_bust=f"{DEPLOY_SHA[:12]}-{RUN_ID}-{attempt}"
+                  )
+                  if status != 200 or content_type not in {"application/manifest+json", "application/json"}:
+                      raise RuntimeError(f"Manifest check failed: HTTP {status}, type {content_type}.")
+                  if json.loads(body.decode("utf-8")) != local_manifest:
+                      raise RuntimeError("Live manifest does not match the deployed manifest.")
+
+              asset_urls = set()
+              for item in resources:
+                  lower = item.lower()
+                  if any(lower.split("?", 1)[0].endswith(ext) for ext in (".png", ".ico", ".svg")):
+                      asset_urls.add(urljoin(BASE, item))
+              for icon in local_manifest.get("icons", []):
+                  asset_urls.add(urljoin(BASE, icon["src"]))
+
+              for url in sorted(asset_urls):
+                  path = urlsplit(url).path
+                  local_path = Path(path.rsplit("/", 1)[-1])
+                  if not local_path.is_file():
+                      raise RuntimeError(f"Icon referenced by the live pages is absent from deployed source: {local_path}.")
+                  status, content_type, body, _ = request_bytes(
+                      url, cache_bust=f"{DEPLOY_SHA[:12]}-{RUN_ID}-{attempt}"
+                  )
+                  if status != 200 or not body:
+                      raise RuntimeError(f"Icon fetch failed: {path} returned HTTP {status}.")
+                  expected_bytes = local_path.read_bytes()
+                  if body != expected_bytes:
+                      raise RuntimeError(f"Icon is stale or differs from the deployed asset: {path}.")
+                  if path.endswith(".png") and not body.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+                      raise RuntimeError(f"Invalid PNG signature: {path}.")
+                  if path.endswith(".ico") and not body.startswith(b"\\x00\\x00\\x01\\x00"):
+                      raise RuntimeError(f"Invalid ICO signature: {path}.")
+                  print(f"OK asset {path}: HTTP 200; deployed bytes match.")
+
+          last_error = None
+          for attempt in range(1, 4):
+              print(f"Live-site verification attempt {attempt}/3 for deployment {DEPLOY_SHA[:12]}.")
+              try:
+                  all_resources = []
+                  for local_path, route in PAGES:
+                      all_resources.extend(verify_page(local_path, route, attempt))
+                  verify_manifest_and_icons(all_resources, attempt)
+                  print(f"SUCCESS: live homepage, app, privacy page, manifest and icons match deployment {DEPLOY_SHA}.")
+                  sys.exit(0)
+              except Exception as error:
+                  last_error = error
+                  print(f"Attempt {attempt}/3 did not fully match: {error}")
+                  if attempt < 3:
+                      delay = 10 if attempt == 1 else 20
+                      print(f"Refreshing all live URLs with a new cache-busting query in {delay}s...")
+                      time.sleep(delay)
+
+          print(f"FAILED: live site did not match deployment {DEPLOY_SHA} after 3 cache-busted attempts.")
+          raise SystemExit(str(last_error))
+          PY

@@ -102,14 +102,37 @@ You can also [download app.html](https://raw.githubusercontent.com/toptstudio/CB
 
 ```
 CBI-Unlimited-Clipboard/
+├── .assetsignore        # Static deployment exclusions
+├── .gitignore           # Local development exclusions
+├── assets/
+│   ├── css/
+│   │   ├── site.css
+│   │   ├── app.css
+│   │   └── privacy.css
+│   ├── icons/
+│   │   ├── favicon-96.png
+│   │   ├── favicon.ico
+│   │   ├── apple-touch-icon.png
+│   │   ├── icon.svg
+│   │   ├── icon-192.png
+│   │   ├── icon-512.png
+│   │   └── icon-512-maskable.png
+│   ├── js/
+│   │   ├── theme-init.js
+│   │   ├── index.js
+│   │   ├── app.js
+│   │   ├── privacy.js
+│   │   └── external-link-confirm.js
+│   └── manifest/
+│       └── manifest.webmanifest
 ├── index.html           # Homepage and usage guide
 ├── app.html             # Clipboard application
-├── sw.js                # Offline app-shell caching
-├── manifest.webmanifest # PWA metadata
-├── icon.svg             # App icon
 ├── privacy.html         # Privacy information
+├── sw.js                # Offline app-shell caching
+├── ads.txt              # Advertising authorization
 ├── robots.txt           # Crawler guidance
-├── sitemap.xml          # Sitemap
+├── sitemap.txt          # Plain-text sitemap
+├── sitemap.xml          # XML sitemap
 ├── CNAME                # Custom-domain configuration
 ├── LICENSE              # MIT License
 └── README.md            # This file

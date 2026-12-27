@@ -206,7 +206,7 @@ jobs:
               if not manifest_urls:
                   raise RuntimeError("No web app manifest link was found in the deployed pages.")
 
-              local_manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
+              local_manifest = json.loads(Path("assets/manifest/manifest.webmanifest").read_text(encoding="utf-8"))
               checked = set()
               for url in manifest_urls:
                   if url in checked:
@@ -225,12 +225,13 @@ jobs:
                   lower = item.lower()
                   if any(lower.split("?", 1)[0].endswith(ext) for ext in (".png", ".ico", ".svg")):
                       asset_urls.add(urljoin(BASE, item))
+              manifest_base = manifest_urls[0]
               for icon in local_manifest.get("icons", []):
-                  asset_urls.add(urljoin(BASE, icon["src"]))
+                  asset_urls.add(urljoin(manifest_base, icon["src"]))
 
               for url in sorted(asset_urls):
                   path = urlsplit(url).path
-                  local_path = Path(path.rsplit("/", 1)[-1])
+                  local_path = Path("assets/icons") / Path(path).name
                   if not local_path.is_file():
                       raise RuntimeError(f"Icon referenced by the live pages is absent from deployed source: {local_path}.")
                   status, content_type, body, _ = request_bytes(

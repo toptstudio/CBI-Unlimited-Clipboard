@@ -122,7 +122,6 @@ CBI-Unlimited-Clipboard/
 │   │   ├── theme-init.js
 │   │   ├── page-ui.js
 │   │   ├── app.js
-│   │   └── external-link-confirm.js
 │   └── manifest/
 │       └── manifest.webmanifest
 ├── index.html           # Homepage and usage guide
